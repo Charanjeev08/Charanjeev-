@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/inter';
-import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '@fontsource-variable/plus-jakarta-sans';
+import fontWoff2 from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import { SITE } from '../lib/site';
 import { graph, webPageSchema } from '../lib/schema';
 
@@ -28,7 +28,7 @@ const jsonLd = graph(webPageSchema({ url: canonical, title, description }), ...s
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="preload" href={interWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontWoff2} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -60,17 +60,17 @@ const jsonLd = graph(webPageSchema({ url: canonical, title, description }), ...s
 </html>
 
 <style is:global>
-  /* Metric-matched fallback so text does not shift when Inter loads. */
+  /* Metric-matched fallback so text does not shift when Plus Jakarta Sans loads (measured from the font file). */
   @font-face {
-    font-family: 'Inter Fallback';
+    font-family: 'Jakarta Fallback';
     src: local('Arial');
-    size-adjust: 107%;
-    ascent-override: 90%;
-    descent-override: 22%;
+    size-adjust: 107.8%;
+    ascent-override: 96.3%;
+    descent-override: 20.6%;
     line-gap-override: 0%;
   }
   :root {
-    --font: 'Inter Variable', 'Inter Fallback', system-ui, sans-serif;
+    --font: 'Plus Jakarta Sans Variable', 'Jakarta Fallback', system-ui, sans-serif;
     --text: #111;
     --muted: #555;
     --bg: #fff;

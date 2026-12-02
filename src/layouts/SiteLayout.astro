@@ -3,8 +3,6 @@
 import Base from './Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import '@fontsource-variable/bricolage-grotesque';
-import bricolageWoff2 from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import '../styles/site.css';
 
 interface Props {
@@ -16,7 +14,6 @@ interface Props {
 const { title, description, noindex = false, schema = [] } = Astro.props;
 ---
 <Base title={title} description={description} noindex={noindex} chrome={false} schema={schema}>
-  <link slot="head" rel="preload" href={bricolageWoff2} as="font" type="font/woff2" crossorigin />
   <SiteHeader slot="header" />
   <slot />
   <SiteFooter slot="footer" />
