@@ -50,10 +50,14 @@ export const POST: APIRoute = async ({ request }) => {
       }),
       signal: AbortSignal.timeout(15000),
     });
-    const j = (await r.json().catch(() => ({}))) as { success?: unknown };
+    const text = await r.text();
+    let j: { success?: unknown; message?: unknown } = {};
+    try { j = JSON.parse(text); } catch { /* non-JSON reply */ }
     if (r.ok && String(j.success) === 'true') return json({ ok: true });
-    return json({ ok: false, error: 'upstream' }, 502);
-  } catch {
-    return json({ ok: false, error: 'upstream' }, 502);
+    // Short reason for debugging, with any email addresses removed.
+    const reason = String(j.message ?? text).replace(/[^\s@]+@[^\s@]+/g, '[email]').slice(0, 200);
+    return json({ ok: false, error: 'upstream', status: r.status, reason }, 502);
+  } catch (e) {
+    return json({ ok: false, error: 'upstream', reason: String((e as Error)?.name ?? e) }, 502);
   }
 };
