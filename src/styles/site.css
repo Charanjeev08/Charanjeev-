@@ -277,7 +277,7 @@
     .ptag { animation: bob 4s ease-in-out infinite; }
     .ptag.t2 { animation-delay: -1s; } .ptag.t3 { animation-delay: -2s; } .ptag.t4 { animation-delay: -3s; }
     .planet .orbit { animation: dash 18s linear infinite; }
-    .planet .land-strip { animation: spin 40s linear infinite; }
+
   }
   @keyframes bob { 50% { translate: 0 -6px; } }
   @keyframes dash { to { stroke-dashoffset: -220; } }
@@ -562,3 +562,27 @@
   .step-n { color: var(--coral-deep); }
   .planet-tags { pointer-events: none; }
   .planet-tags .ptag { pointer-events: auto; }
+
+  /* Planet spin: gentle, for everyone, with a pause button (WCAG 2.2.2). */
+  .planet .land-strip { animation: spin 30s linear infinite; }
+  .spin-paused .planet .land-strip, .spin-paused .planet .orbit, .spin-paused .ptag { animation-play-state: paused; }
+  .globe-toggle { position: absolute; right: 2%; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: 11px; box-shadow: 0 4px 12px -6px rgba(22, 48, 47, .5); z-index: 2; }
+  .globe-toggle:focus-visible { outline: 3px solid var(--coral-deep); outline-offset: 2px; }
+  .globe-toggle .ico-play { display: none; }
+  .spin-paused .globe-toggle .ico-play { display: inline; }
+  .spin-paused .globe-toggle .ico-pause { display: none; }
+
+  /* Soothing planet motion, for everyone (owner request); the pause button stops all of it. */
+  .planet { animation: float 7s ease-in-out infinite; transform-origin: 50% 50%; }
+  .planet .cloud-strip { animation: spin 22s linear infinite; }
+  .planet .glow { animation: breathe 7s ease-in-out infinite; transform-origin: 210px 210px; transform-box: view-box; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  @keyframes breathe { 50% { opacity: .6; transform: scale(1.04); } }
+  .spin-paused .planet, .spin-paused .planet .cloud-strip, .spin-paused .planet .glow { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .planet { animation: float 7s ease-in-out infinite !important; }
+    .planet .land-strip { animation: spin 30s linear infinite !important; }
+    .planet .cloud-strip { animation: spin 22s linear infinite !important; }
+    .planet .glow { animation: breathe 7s ease-in-out infinite !important; }
+    .spin-paused .planet, .spin-paused .planet .land-strip, .spin-paused .planet .cloud-strip, .spin-paused .planet .glow { animation-play-state: paused !important; }
+  }

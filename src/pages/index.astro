@@ -5,7 +5,6 @@ import keystaticConfig from '../../keystatic.config';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { SITE } from '../lib/site';
 import { faqSchema } from '../lib/schema';
-import Globe from '../components/Globe.astro';
 
 const reader = createReader(process.cwd(), keystaticConfig);
 const home = await reader.singletons.home.read();
@@ -151,11 +150,24 @@ const faqs = [
               <use href="#land" x="-252" />
             </g>
           </g>
+          <g clip-path="url(#globe-clip)" class="clouds-wrap">
+            <g class="cloud-strip" fill="#ffffff" opacity=".55">
+              <g id="clouds">
+                <ellipse cx="120" cy="120" rx="30" ry="9" /><ellipse cx="140" cy="114" rx="18" ry="8" />
+                <ellipse cx="250" cy="200" rx="34" ry="9" /><ellipse cx="228" cy="195" rx="16" ry="7" />
+                <ellipse cx="170" cy="268" rx="26" ry="8" />
+                <ellipse cx="310" cy="135" rx="22" ry="7" />
+              </g>
+              <use href="#clouds" x="252" /><use href="#clouds" x="-252" />
+            </g>
+          </g>
           <circle class="globe-flat" cx="210" cy="210" r="126" fill="url(#globe-shade)" />
           <ellipse class="globe-flat" cx="168" cy="160" rx="34" ry="18" fill="#ffffff" opacity=".18" transform="rotate(-30 168 160)" />
           <circle class="globe-flat" cx="210" cy="210" r="126" fill="none" stroke="#16302f" stroke-width="4" />
         </svg>
-        <Globe />
+        <button type="button" class="globe-toggle" aria-pressed="false" aria-label="Pause the spinning planet">
+          <span class="ico-pause" aria-hidden="true">❚❚</span><span class="ico-play" aria-hidden="true">▶</span>
+        </button>
         <nav class="planet-tags" aria-label="What I work on">
           {planetTags.map((t) => <a href={t.href} class={`ptag ${t.cls}`}>{t.label}</a>)}
         </nav>
@@ -470,6 +482,17 @@ const faqs = [
 
 
 <script>
+  // planet spin pause/play (the spin itself is CSS)
+  const planetWrap = document.querySelector<HTMLElement>('.planet-wrap');
+  const globeToggle = document.querySelector<HTMLButtonElement>('.globe-toggle');
+  if (planetWrap && globeToggle) {
+    globeToggle.addEventListener('click', () => {
+      const paused = planetWrap.classList.toggle('spin-paused');
+      globeToggle.setAttribute('aria-pressed', String(paused));
+      globeToggle.setAttribute('aria-label', paused ? 'Play the spinning planet' : 'Pause the spinning planet');
+    });
+  }
+
   // "sound familiar?" picker
   const painBtns = document.querySelectorAll<HTMLButtonElement>('.pain-btn');
   const painDetails = document.querySelectorAll<HTMLElement>('.pain-detail');
