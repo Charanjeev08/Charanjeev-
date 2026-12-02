@@ -1,0 +1,82 @@
+---
+import Markdoc from '@markdoc/markdoc';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import YouTube from '../../components/YouTube.astro';
+import { SITE } from '../../lib/site';
+import { breadcrumbSchema, articleSchema } from '../../lib/schema';
+import { sportLabel, youtubeId, formatDate, getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const posts = await getPosts();
+const i = posts.findIndex((p) => p.slug === slug);
+const post = posts[i];
+const e = post.entry;
+const { node } = await e.body();
+const html = Markdoc.renderers.html(Markdoc.transform(node));
+const vid = youtubeId(e.video);
+const url = `${SITE.url}/off-the-clock/${slug}`;
+const image = e.cover ? `${SITE.url}${e.cover}` : vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : undefined;
+const more = posts.filter((p) => p.slug !== slug).slice(0, 3);
+const title = `${e.title} | Off the Clock`;
+---
+<SiteLayout
+  title={title.length > 65 ? e.title : title}
+  description={e.summary}
+  schema={[
+    articleSchema({ url, headline: e.title, description: e.summary, datePublished: e.date!, image, section: sportLabel(e.sport) }),
+    breadcrumbSchema(url, [{ name: 'Home', url: `${SITE.url}/` }, { name: 'Off the clock', url: `${SITE.url}/off-the-clock` }, { name: e.title, url }]),
+  ]}
+>
+  <article class="post">
+    <header class="post-hero">
+      <div class="wrap narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/off-the-clock">Off the clock</a></nav>
+        <div class="post-meta"><span class="tag">{sportLabel(e.sport)}</span> <time datetime={e.date}>{formatDate(e.date!)}</time></div>
+        <h1>{e.title}</h1>
+        <p class="lead">{e.summary}</p>
+      </div>
+    </header>
+    <div class="wrap narrow post-body">
+      {vid ? <YouTube id={vid} title={e.title} eager /> : e.cover && <img class="cover" src={e.cover} alt="" width="1200" height="675" fetchpriority="high" />}
+      <div class="prose" set:html={html} />
+      <p class="back"><a href="/off-the-clock">← All Off the clock posts</a></p>
+    </div>
+  </article>
+
+  {more.length > 0 && (
+    <section class="section alt">
+      <div class="wrap narrow">
+        <h2>More from Off the clock</h2>
+        <ul class="more">
+          {more.map((p) => <li><a href={`/off-the-clock/${p.slug}`}><span class="tag">{sportLabel(p.entry.sport)}</span> {p.entry.title}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</SiteLayout>
+
+<style>
+  .post-hero { background: var(--teal); padding: 2.5rem 0 3rem; border-bottom: var(--outline); }
+  .crumbs { font-size: .9rem; margin-bottom: 1.25rem; }
+  .crumbs a { font-weight: 600; }
+  .post-meta { display: flex; gap: .6rem; align-items: center; font-size: .9rem; }
+  .tag { background: var(--cream); border: 2px solid var(--ink); border-radius: 999px; padding: .05rem .6rem; font-weight: 700; }
+  .post-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin: .9rem 0 .8rem; }
+  .post-hero .lead { margin: 0; }
+  .post-body { padding-top: 2.5rem; padding-bottom: 3rem; }
+  .cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: var(--outline); border-radius: 16px; box-shadow: var(--pop); }
+  .prose { margin-top: 2rem; font-size: 1.08rem; line-height: 1.75; }
+  .prose :global(h2) { font-size: 1.6rem; margin: 2rem 0 .6rem; }
+  .prose :global(h3) { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
+  .prose :global(p) { margin: 0 0 1.1rem; }
+  .prose :global(img) { max-width: 100%; height: auto; border-radius: 12px; border: 2px solid var(--ink); }
+  .prose :global(blockquote) { margin: 1.5rem 0; padding: 1rem 1.25rem; border-left: 4px solid var(--coral); background: var(--paper); border-radius: 0 12px 12px 0; }
+  .back { margin-top: 2.5rem; font-weight: 700; }
+  .more { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .75rem; }
+  .more a { display: flex; gap: .6rem; align-items: center; font-weight: 700; text-decoration: none; background: var(--paper); border: var(--outline); border-radius: 12px; padding: .8rem 1rem; box-shadow: 3px 3px 0 var(--ink); }
+</style>

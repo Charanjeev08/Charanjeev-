@@ -1,0 +1,37 @@
+---
+import { NAV } from '../lib/nav';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand">Charanjeev Singh<span class="dot">.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        {NAV.map((n) => <li><a href={n.href} aria-current={!n.href.includes('#') && path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a href="/#contact" class="btn btn-primary btn-sm nav-cta">Book a free audit</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <ul>
+      {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+    </ul>
+    <a href="/#contact" class="btn btn-primary">Book a free audit</a>
+  </div>
+</header>
+
+<script>
+  document.documentElement.classList.add('js');
+  const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const setMenu = (open: boolean) => {
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+</script>

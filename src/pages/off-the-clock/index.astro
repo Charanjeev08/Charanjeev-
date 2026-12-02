@@ -1,0 +1,125 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { SITE } from '../../lib/site';
+import { breadcrumbSchema } from '../../lib/schema';
+import { SPORTS, sportLabel, youtubeId, formatDate, getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+const url = `${SITE.url}/off-the-clock`;
+const counts = Object.fromEntries(SPORTS.map((s) => [s.value, posts.filter((p) => p.entry.sport === s.value).length]));
+---
+<SiteLayout
+  title="Off the Clock: Football, Cricket and F1 | Charanjeev Singh"
+  description="Charanjeev Singh's sports corner: writing and videos on football, cricket and Formula 1, made away from the ad accounts."
+  noindex={posts.length === 0}
+  schema={[breadcrumbSchema(url, [{ name: 'Home', url: `${SITE.url}/` }, { name: 'Off the clock', url }])]}
+>
+  <section class="otc-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Off the clock</span></nav>
+      <p class="eyebrow">Off the clock</p>
+      <h1>Football, cricket and <span class="hl">F1</span></h1>
+      <p class="lead">
+        Away from the ad accounts, I follow three sports closely. This is where I write about them and share videos.
+      </p>
+    </div>
+  </section>
+
+  <section class="section otc-list" aria-labelledby="posts-h">
+    <div class="wrap">
+      <h2 id="posts-h" class="sr-only">Posts</h2>
+      {posts.length > 0 && (
+        <div class="filters" role="group" aria-label="Filter by sport">
+          <button type="button" class="chip" aria-pressed="true" data-sport="all">All <span class="count">{posts.length}</span></button>
+          {SPORTS.map((s) => (
+            <button type="button" class="chip" aria-pressed="false" data-sport={s.value} disabled={counts[s.value] === 0}>
+              {s.label} <span class="count">{counts[s.value]}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {posts.length === 0 ? (
+        <div class="empty card">
+          <h3>First posts are on the way</h3>
+          <p>Writing and videos on football, cricket and F1 are coming soon. In the meantime, see what I do on the clock.</p>
+          <a href="/" class="btn btn-primary">See my marketing work</a>
+        </div>
+      ) : (
+        <ul class="post-grid">
+          {posts.map((p) => {
+            const vid = youtubeId(p.entry.video);
+            const img = p.entry.cover || (vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : null);
+            return (
+              <li class="post-card card" data-sport={p.entry.sport}>
+                <a href={`/off-the-clock/${p.slug}`} class="post-link">
+                  <div class={`thumb ${img ? '' : 'thumb-empty'}`}>
+                    {img ? <img src={img} alt="" width="480" height="270" loading="lazy" decoding="async" /> : <span aria-hidden="true">{sportLabel(p.entry.sport)}</span>}
+                    {vid && <span class="badge-video">Video</span>}
+                  </div>
+                  <div class="post-meta"><span class="tag">{sportLabel(p.entry.sport)}</span> <time datetime={p.entry.date}>{formatDate(p.entry.date!)}</time></div>
+                  <h3>{p.entry.title}</h3>
+                  <p>{p.entry.summary}</p>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="section alt otc-cta">
+    <div class="wrap otc-cta-inner">
+      <div>
+        <p class="eyebrow">On the clock</p>
+        <h2>By day, I run Meta ads that pay for themselves</h2>
+      </div>
+      <a href="/#contact" class="btn btn-primary">Book a free ad audit</a>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const cards = document.querySelectorAll<HTMLElement>('.post-card');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    const s = c.dataset.sport;
+    cards.forEach((card) => (card.hidden = s !== 'all' && card.dataset.sport !== s));
+  }));
+</script>
+
+<style>
+  .otc-hero { background: var(--teal); padding: 2.5rem 0 3.5rem; border-bottom: var(--outline); }
+  .otc-hero .eyebrow { display: inline-block; color: var(--ink); background: var(--cream); border: 2px solid var(--ink); border-radius: 999px; padding: .3rem .8rem; }
+  .otc-hero h1 { font-size: clamp(2.3rem, 5.5vw, 3.8rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; margin: 1rem 0; }
+  .otc-hero .lead { max-width: 38rem; margin: 0; }
+  .crumbs { font-size: .9rem; margin-bottom: 1.25rem; color: var(--ink); }
+  .crumbs a { font-weight: 600; }
+  .filters { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .chip { font: inherit; font-weight: 700; cursor: pointer; padding: .55rem 1rem; border: var(--outline); border-radius: 999px; background: var(--paper); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--coral); }
+  .chip:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .chip .count { font-weight: 600; font-size: .85em; margin-left: .2rem; }
+  .post-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .post-card { padding: 0; overflow: hidden; }
+  .post-card[hidden] { display: none; }
+  .post-link { display: block; color: var(--ink); text-decoration: none; padding: 0 0 1.25rem; height: 100%; }
+  .post-link:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+  .thumb { position: relative; aspect-ratio: 16 / 9; background: var(--teal-soft); border-bottom: var(--outline); display: grid; place-items: center; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb-empty span { font-family: var(--display); font-weight: 800; font-size: 2rem; }
+  .badge-video { position: absolute; top: .6rem; left: .6rem; background: var(--coral); border: 2px solid var(--ink); border-radius: 999px; padding: .1rem .6rem; font-weight: 700; font-size: .8rem; }
+  .post-meta { display: flex; gap: .6rem; align-items: center; padding: 1rem 1.25rem .25rem; font-size: .85rem; color: var(--ink-2); }
+  .tag { background: var(--cream); border: 2px solid var(--ink); border-radius: 999px; padding: .05rem .55rem; font-weight: 700; color: var(--ink); }
+  .post-card h3 { padding: 0 1.25rem; margin: .4rem 0; font-size: 1.2rem; }
+  .post-card p { padding: 0 1.25rem; margin: 0; }
+  .empty { max-width: 40rem; padding: 2rem; }
+  .empty h3 { font-size: 1.5rem; margin: 0 0 .5rem; }
+  .empty p { margin: 0 0 1.25rem; }
+  .otc-cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .otc-cta h2 { margin: .25rem 0 0; font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+  @media (max-width: 860px) { .post-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .post-grid { grid-template-columns: 1fr; } }
+</style>

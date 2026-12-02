@@ -4,7 +4,9 @@ This file is the working brief for building this site. Claude keeps it updated w
 
 ## Status
 
-- **Current phase:** Phase 2 homepage live at `/` (2026-12-02), indexable. `/homepage` redirects to `/`. Hero text (eyebrow, headline parts, intro, trust points) is editable in Keystatic; the rest of the homepage copy is still in `src/pages/index.astro`. Next ideas: move remaining homepage copy into Keystatic, case studies (Phase 3), blog with an 'Off the clock' sports category.
+- **Current phase:** Phase 2 homepage live at `/` (2026-12-02), indexable. `/homepage` redirects to `/`. Hero text (eyebrow, headline parts, intro, trust points) is editable in Keystatic; the rest of the homepage copy is still in `src/pages/index.astro`. Next ideas: move remaining homepage copy into Keystatic, case studies (Phase 3), Google Search Console.
+- 'Off the clock' sports section live (2026-12-02): `/off-the-clock` list with Football/Cricket/F1 filter (client-side, no URL parameters) and `/off-the-clock/[slug]` posts from the Keystatic `posts` collection (`content/posts/*.mdoc`; fields: title, sport, date, summary, YouTube link, cover image, draft, body). Video uses a click-to-load YouTube embed (youtube-nocookie) for speed. The list page is noindex while there are no posts. Article and BreadcrumbList schema on posts. In the main menu.
+- Shared layout: `src/layouts/SiteLayout.astro` (header `src/components/SiteHeader.astro`, footer `SiteFooter.astro`, styles `src/styles/site.css`, nav in `src/lib/nav.ts`).
 - Skeleton site is built: Astro 7 + Keystatic (homepage singleton) + Vercel adapter, base layout with SEO head and shared Person/WebSite schema, robots.txt, sitemap.
 - Live on Vercel at https://charanjeev.vercel.app (verified 2026-11-27: homepage, robots.txt, sitemap, /keystatic all return 200).
 - GitHub App `charanjeev-keystatic` created and installed on the repo; its four env vars are saved in Vercel (Production).
@@ -27,6 +29,7 @@ This file is the working brief for building this site. Claude keeps it updated w
 
 ## Facts about the owner (confirmed)
 
+- Owner asked (2026-12-02) to drop 'Marketing Manager at Traveloflix' from the hero trust points; it stays in the Experience timeline unless he asks otherwise.
 - Name: Charanjeev Singh. Performance marketing and Meta ads specialist, based in Mohali (Punjab, India). Works remotely. (Resume address says Ambala, Haryana; owner said Mohali, site uses Mohali.)
 - LinkedIn: https://www.linkedin.com/in/charanjeev-singh-4656a9134
 - Experience (from resume, plus owner's update 2026-12-02): Marketing Manager, Traveloflix (June 2026 to present); Social Media Manager, Webvory, Mohali (Dec 2025 to May 2026); Digital Marketing Analyst, CueForGood, Chandigarh (Jan 2024 to Dec 2025); Digital Marketing Analyst, CueBlocks, Mohali (Jan 2022 to Jan 2024); Digital Marketing Executive, PPC Champ, Chandigarh (Jan 2020 to Jan 2022); Video Journalist, Ghaint Punjab YouTube channel (2019 to 2020).
@@ -37,7 +40,7 @@ This file is the working brief for building this site. Claude keeps it updated w
 - Never publish the phone number or personal email from the resume.
 - Minimum ad budget: ₹1,000 per day. Reply time: 12 to 24 hours. No client testimonials yet (do not add a testimonial block until one exists).
 - Nebula store change: reworked targeting, focused locations on major cities.
-- The site is a portfolio of his work plus a place for his own projects, not only a CV. He wants a Sports section later (blogs and videos; follows football, cricket, F1). Shown as an 'Off the clock' section (`#off-the-clock`), not in the menu. Later: a Blog in the menu with a sports category ('Off the clock' or 'Game Day').
+- The site is a portfolio of his work plus a place for his own projects, not only a CV. He wants a Sports section later (blogs and videos; follows football, cricket, F1). Homepage teaser `#off-the-clock` links to the `/off-the-clock` section, which is in the menu.
 
 ## Homepage
 

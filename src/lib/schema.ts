@@ -58,3 +58,27 @@ export function faqSchema(url: string, faqs: { q: string; a: string }[]) {
     })),
   };
 }
+
+export function breadcrumbSchema(url: string, items: { name: string; url: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
+  };
+}
+
+export function articleSchema(opts: { url: string; headline: string; description: string; datePublished: string; image?: string; section?: string }) {
+  return {
+    '@type': 'Article',
+    '@id': `${opts.url}#article`,
+    headline: opts.headline,
+    description: opts.description,
+    datePublished: opts.datePublished,
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    mainEntityOfPage: { '@id': `${opts.url}#webpage` },
+    ...(opts.image ? { image: opts.image } : {}),
+    ...(opts.section ? { articleSection: opts.section } : {}),
+    inLanguage: SITE.locale,
+  };
+}

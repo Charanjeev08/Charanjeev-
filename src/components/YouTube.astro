@@ -1,0 +1,36 @@
+---
+// Lightweight YouTube player: shows the thumbnail and only loads YouTube when clicked.
+interface Props { id: string; title: string; eager?: boolean }
+const { id, title, eager = false } = Astro.props;
+---
+<div class="yt" data-id={id} data-title={title}>
+  <button type="button" class="yt-play" aria-label={`Play video: ${title}`}>
+    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360"
+      loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+    <span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6c1.4-5.3 1.4-16.3 1.4-16.3s0-11-1.4-16.3z" fill="#e8875a" stroke="#16302f" stroke-width="2.5"/><path d="M45 24 27 14v20z" fill="#16302f"/></svg></span>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.yt').forEach((el) => {
+    el.querySelector('button')!.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&rel=0`;
+      f.title = el.dataset.title || 'YouTube video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      el.replaceChildren(f);
+      f.focus();
+    }, { once: true });
+  });
+</script>
+
+<style>
+  .yt { position: relative; aspect-ratio: 16 / 9; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--ink); box-shadow: var(--pop); }
+  .yt-play { all: unset; cursor: pointer; display: block; width: 100%; height: 100%; position: relative; }
+  .yt-play:focus-visible { outline: 3px solid var(--coral-deep); outline-offset: 3px; }
+  .yt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yt-icon { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .15s; }
+  .yt-play:hover .yt-icon { transform: scale(1.08); }
+  .yt :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+</style>
