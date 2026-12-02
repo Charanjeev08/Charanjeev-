@@ -5,6 +5,7 @@ import keystaticConfig from '../../keystatic.config';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { SITE } from '../lib/site';
 import { faqSchema } from '../lib/schema';
+import HeroPhone from '../components/HeroPhone.astro';
 
 const reader = createReader(process.cwd(), keystaticConfig);
 const home = await reader.singletons.home.read();
@@ -118,54 +119,8 @@ const faqs = [
         </ul>
       </div>
       <div class="planet-wrap">
-        <svg class="planet" viewBox="0 0 420 420" aria-hidden="true" focusable="false">
-          <defs>
-            <clipPath id="globe-clip"><circle cx="210" cy="210" r="126" /></clipPath>
-            <radialGradient id="globe-shade" cx="36%" cy="32%" r="75%">
-              <stop offset="55%" stop-color="#0b2321" stop-opacity="0" />
-              <stop offset="100%" stop-color="#0b2321" stop-opacity=".38" />
-            </radialGradient>
-            <radialGradient id="globe-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="55%" stop-color="var(--glow, #ffffff)" stop-opacity=".9" />
-              <stop offset="100%" stop-color="var(--glow, #ffffff)" stop-opacity="0" />
-            </radialGradient>
-            <g id="land" stroke="#16302f" stroke-width="3.5" stroke-linejoin="round">
-              <path d="M96 150c22-26 58-24 70-6s-4 38 18 46 40-12 52 6-8 46-36 54-36-12-62-4-52-2-56-26-6-46 14-70z" fill="#5aa86f" />
-              <path d="M250 110c22-8 50 4 58 22s-12 24-32 20-44-26-26-42z" fill="#5aa86f" />
-              <path d="M262 236c18-10 40 2 44 18s-16 26-34 22-26-30-10-40z" fill="#4a9660" />
-              <path d="M140 292c18-9 40 0 44 13s-18 20-36 16-22-22-8-29z" fill="#4a9660" />
-              <circle cx="300" cy="182" r="9" fill="#4a9660" />
-              <rect x="150" y="160" width="26" height="34" rx="3" fill="#f6f2e7" />
-              <path d="M148 162l15-13 15 13" fill="#e8875a" />
-              <rect x="276" y="118" width="12" height="30" rx="2" fill="#e8875a" />
-            </g>
-          </defs>
-          <circle class="glow" cx="210" cy="210" r="180" fill="url(#globe-glow)" />
-          <ellipse class="orbit" cx="210" cy="215" rx="196" ry="60" fill="none" stroke="#16302f" stroke-width="4" stroke-dasharray="10 12" transform="rotate(-14 210 215)" />
-          <circle class="globe-flat" cx="210" cy="210" r="126" fill="#4fb3ad" />
-          <g clip-path="url(#globe-clip)">
-            <g class="land-strip">
-              <use href="#land" />
-              <use href="#land" x="252" />
-              <use href="#land" x="-252" />
-            </g>
-          </g>
-          <g clip-path="url(#globe-clip)" class="clouds-wrap">
-            <g class="cloud-strip" fill="#ffffff" opacity=".55">
-              <g id="clouds">
-                <ellipse cx="120" cy="120" rx="30" ry="9" /><ellipse cx="140" cy="114" rx="18" ry="8" />
-                <ellipse cx="250" cy="200" rx="34" ry="9" /><ellipse cx="228" cy="195" rx="16" ry="7" />
-                <ellipse cx="170" cy="268" rx="26" ry="8" />
-                <ellipse cx="310" cy="135" rx="22" ry="7" />
-              </g>
-              <use href="#clouds" x="252" /><use href="#clouds" x="-252" />
-            </g>
-          </g>
-          <circle class="globe-flat" cx="210" cy="210" r="126" fill="url(#globe-shade)" />
-          <ellipse class="globe-flat" cx="168" cy="160" rx="34" ry="18" fill="#ffffff" opacity=".18" transform="rotate(-30 168 160)" />
-          <circle class="globe-flat" cx="210" cy="210" r="126" fill="none" stroke="#16302f" stroke-width="4" />
-        </svg>
-        <button type="button" class="globe-toggle" aria-pressed="false" aria-label="Pause the spinning planet">
+        <HeroPhone />
+        <button type="button" class="globe-toggle" aria-pressed="false" aria-label="Pause the animation">
           <span class="ico-pause" aria-hidden="true">❚❚</span><span class="ico-play" aria-hidden="true">▶</span>
         </button>
         <nav class="planet-tags" aria-label="What I work on">
@@ -482,14 +437,14 @@ const faqs = [
 
 
 <script>
-  // planet spin pause/play (the spin itself is CSS)
+  // hero animation pause/play
   const planetWrap = document.querySelector<HTMLElement>('.planet-wrap');
   const globeToggle = document.querySelector<HTMLButtonElement>('.globe-toggle');
   if (planetWrap && globeToggle) {
     globeToggle.addEventListener('click', () => {
       const paused = planetWrap.classList.toggle('spin-paused');
       globeToggle.setAttribute('aria-pressed', String(paused));
-      globeToggle.setAttribute('aria-label', paused ? 'Play the spinning planet' : 'Pause the spinning planet');
+      globeToggle.setAttribute('aria-label', paused ? 'Play the animation' : 'Pause the animation');
     });
   }
 

@@ -1,0 +1,85 @@
+---
+// Hero visual: a phone showing a sponsored post, with "New order" alerts and an orders counter (1 to 8),
+// matching the real Nebula store result. Decorative; the caption carries the meaning.
+---
+<div class="hp-stage">
+  <div class="hp-phone" aria-hidden="true">
+    <div class="hp-notch"></div>
+    <div class="hp-screen">
+      <div class="hp-head"><span class="hp-av"></span><b>yourstore</b><span class="hp-spon">Sponsored</span></div>
+      <div class="hp-img">
+        <svg viewBox="0 0 200 200" class="hp-product">
+          <ellipse cx="100" cy="172" rx="52" ry="8" fill="#16302f" opacity=".12" />
+          <rect x="70" y="58" width="60" height="112" rx="16" fill="#fffdf7" />
+          <rect x="84" y="36" width="32" height="26" rx="6" fill="#e8875a" />
+          <rect x="78" y="96" width="44" height="40" rx="8" fill="#dcefec" />
+          <path d="M100 104c10 6 10 18 0 24-10-6-10-18 0-24z" fill="#50a06a" />
+        </svg>
+        <span class="hp-heart">♥</span>
+      </div>
+      <div class="hp-actions"><span>♡</span><span>💬</span><span>↗</span></div>
+      <div class="hp-cta">Shop now <span>›</span></div>
+      <div class="hp-stat"><span>Orders today</span><b class="hp-count">1</b></div>
+    </div>
+    <div class="hp-toast">🛍️ New order</div>
+  </div>
+  <p class="hp-caption">Based on a real account: Nebula store went from <strong>1 to 8 orders a day</strong> on the same ad budget.</p>
+</div>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('.hp-stage');
+  if (stage) {
+    const count = stage.querySelector<HTMLElement>('.hp-count')!;
+    const toast = stage.querySelector<HTMLElement>('.hp-toast')!;
+    let n = 1;
+    let timer: number | undefined;
+    const tick = () => {
+      n = n >= 8 ? 1 : n + 1;
+      count.textContent = String(n);
+      count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump');
+      if (n > 1) { toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1600); }
+    };
+    const run = () => { if (timer === undefined) timer = window.setInterval(tick, 2600); };
+    const stop = () => { if (timer !== undefined) { clearInterval(timer); timer = undefined; } };
+    const wrap = stage.closest('.planet-wrap');
+    let visible = true;
+    const sync = () => (visible && !document.hidden && !wrap?.classList.contains('spin-paused') ? run() : stop());
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(stage);
+    document.addEventListener('visibilitychange', sync);
+    new MutationObserver(sync).observe(wrap!, { attributes: true, attributeFilter: ['class'] });
+    sync();
+  }
+</script>
+
+<style>
+  .hp-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+  .hp-phone { position: relative; width: 54%; aspect-ratio: 9 / 18.5; background: #16302f; border-radius: 38px; padding: 9px; box-shadow: 0 34px 60px -30px rgba(22, 48, 47, .6); animation: hp-float 7s ease-in-out infinite; }
+  .hp-notch { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 34%; height: 14px; background: #16302f; border-radius: 0 0 10px 10px; z-index: 2; }
+  .hp-screen { background: #fff; border-radius: 30px; height: 100%; overflow: hidden; display: flex; flex-direction: column; color: var(--ink); font-size: .78rem; }
+  .hp-head { display: flex; align-items: center; gap: .45rem; padding: 1.6rem .8rem .6rem; }
+  .hp-av { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #e8875a, #4fb3ad); }
+  .hp-spon { margin-left: auto; color: #5d6b6a; font-size: .68rem; }
+  .hp-img { position: relative; flex: 1; background: linear-gradient(160deg, #e3f1ec, #fbe1d2); display: grid; place-items: center; }
+  .hp-product { width: 62%; height: auto; animation: hp-sway 7s ease-in-out infinite; }
+  .hp-heart { position: absolute; right: 12%; bottom: 10%; color: #e8875a; font-size: 1.3rem; opacity: 0; animation: hp-heart 5.2s ease-in-out infinite; }
+  .hp-actions { display: flex; gap: .8rem; padding: .55rem .8rem 0; font-size: .95rem; color: var(--ink); }
+  .hp-cta { display: flex; justify-content: space-between; margin: .5rem .8rem; padding: .55rem .8rem; border-radius: 10px; background: var(--teal-soft); font-weight: 700; }
+  .hp-stat { display: flex; justify-content: space-between; align-items: center; padding: .4rem .9rem .9rem; color: var(--ink-2); }
+  .hp-count { font-family: var(--display); font-size: 1.9rem; color: var(--coral-deep); line-height: 1; display: inline-block; }
+  .hp-count.bump { animation: hp-bump .5s ease-out; }
+  .hp-toast { position: absolute; left: 50%; top: 22%; transform: translate(-50%, -8px); background: #fff; color: var(--ink); border-radius: 999px; padding: .5rem 1rem; font-weight: 700; font-size: .85rem; white-space: nowrap; box-shadow: 0 12px 28px -12px rgba(22, 48, 47, .55); opacity: 0; transition: opacity .6s ease, transform .6s ease; }
+  .hp-toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .hp-caption { margin: 0; max-width: 22rem; text-align: center; font-size: .9rem; color: var(--ink-2); }
+  @keyframes hp-float { 50% { transform: translateY(-10px); } }
+  @keyframes hp-sway { 50% { transform: translateY(-4px) rotate(-2deg); } }
+  @keyframes hp-heart { 0%, 60% { opacity: 0; transform: translateY(0) scale(.8); } 70% { opacity: 1; transform: translateY(-6px) scale(1.1); } 100% { opacity: 0; transform: translateY(-22px) scale(1); } }
+  @keyframes hp-bump { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  :global(.spin-paused) .hp-phone, :global(.spin-paused) .hp-product, :global(.spin-paused) .hp-heart { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .hp-phone { animation: hp-float 7s ease-in-out infinite !important; }
+    .hp-product { animation: hp-sway 7s ease-in-out infinite !important; }
+    .hp-heart { animation: hp-heart 5.2s ease-in-out infinite !important; }
+    .hp-toast { transition: opacity .6s ease, transform .6s ease !important; }
+    :global(.spin-paused) .hp-phone, :global(.spin-paused) .hp-product, :global(.spin-paused) .hp-heart { animation-play-state: paused !important; }
+  }
+</style>
