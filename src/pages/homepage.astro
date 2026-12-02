@@ -3,14 +3,23 @@
 // Anything inside <span class="ph"> is a placeholder that needs real info from the owner.
 import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site';
+import '@fontsource-variable/bricolage-grotesque';
+import bricolageWoff2 from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 
 const nav = [
   { href: '#services', label: 'Services' },
-  { href: '#calculator', label: 'ROAS calculator' },
-  { href: '#process', label: 'How I work' },
+  { href: '#cro', label: 'CRO' },
+  { href: '#work', label: 'Work' },
   { href: '#experience', label: 'Experience' },
   { href: '#content', label: 'Content' },
   { href: '#faq', label: 'FAQ' },
+];
+
+const planetTags = [
+  { label: 'Meta Ads', href: '#services', cls: 't1' },
+  { label: 'Content', href: '#content', cls: 't2' },
+  { label: 'Email', href: '#services', cls: 't3' },
+  { label: 'CRO', href: '#cro', cls: 't4' },
 ];
 
 const pains = [
@@ -91,6 +100,7 @@ const faqs = [
   noindex={true}
   chrome={false}
 >
+  <link slot="head" rel="preload" href={bricolageWoff2} as="font" type="font/woff2" crossorigin />
   <header class="nav" slot="header">
     <div class="wrap nav-inner">
       <a href="/homepage" class="brand">Charanjeev Singh<span class="dot">.</span></a>
@@ -116,7 +126,7 @@ const faqs = [
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Meta Ads · Performance Marketing · Content · Mohali, India</p>
+        <p class="eyebrow">Meta Ads · CRO · Content · Mohali, India</p>
         <h1>Meta ads that <span class="hl">pay for themselves</span></h1>
         <p class="lead">
           I'm Charanjeev Singh, a performance marketing specialist with six years in digital marketing. I plan, run and fix Facebook and Instagram ad campaigns
@@ -132,15 +142,25 @@ const faqs = [
           <li>Based in Mohali, works remotely</li>
         </ul>
       </div>
-      <div class="hero-card" aria-label="Example of a weekly report summary">
-        <p class="card-label">What a weekly report looks like</p>
-        <dl class="metrics">
-          <div><dt>Return on ad spend</dt><dd>ROAS</dd></div>
-          <div><dt>Cost per purchase</dt><dd>CPA</dd></div>
-          <div><dt>Spend this week</dt><dd>₹</dd></div>
-          <div><dt>Next change</dt><dd class="small">New hook test on top ad set</dd></div>
-        </dl>
-        <p class="card-note">Four numbers and one next step. No 20-slide decks.</p>
+      <div class="planet-wrap">
+        <svg class="planet" viewBox="0 0 420 420" aria-hidden="true" focusable="false">
+          <g stroke="#16302f" stroke-width="4" stroke-linejoin="round">
+            <ellipse class="orbit" cx="210" cy="215" rx="196" ry="60" fill="none" stroke-dasharray="10 12" transform="rotate(-14 210 215)" />
+            <circle cx="210" cy="210" r="128" fill="#4fb3ad" />
+            <path d="M110 160c30-35 70-30 85-10s-5 45 25 55 60-20 75 5-10 60-45 70-45-15-80-5-70 0-75-30-5-55 15-85z" fill="#50a06a" />
+            <path d="M245 110c25-8 55 5 65 25s-15 25-35 20-50-30-30-45z" fill="#50a06a" />
+            <path d="M150 290c20-10 45 0 50 15s-20 22-40 18-25-25-10-33z" fill="#3e8a56" />
+            <rect x="170" y="150" width="34" height="44" rx="4" fill="#f6f2e7" />
+            <path d="M168 152l19-16 19 16" fill="#e8875a" />
+            <rect x="262" y="210" width="18" height="60" rx="3" fill="#e8875a" />
+            <rect x="255" y="200" width="32" height="14" rx="3" fill="#f6f2e7" />
+            <circle cx="125" cy="235" r="14" fill="#3e8a56" />
+            <circle cx="300" cy="150" r="11" fill="#3e8a56" />
+          </g>
+        </svg>
+        <nav class="planet-tags" aria-label="What I work on">
+          {planetTags.map((t) => <a href={t.href} class={`ptag ${t.cls}`}>{t.label}</a>)}
+        </nav>
       </div>
     </div>
   </section>
@@ -201,6 +221,34 @@ const faqs = [
             <p>{s.body}</p>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CRO -->
+  <section class="section" id="cro" aria-labelledby="cro-h">
+    <div class="wrap cro-grid">
+      <div>
+        <p class="eyebrow">CRO</p>
+        <h2 id="cro-h" class="reveal">More sales from the traffic you already pay for</h2>
+        <p class="section-lead">
+          Conversion rate optimization (CRO) means changing your website so more of the people who visit end up buying or
+          getting in touch. If your ads send people to a page that loses them, better ads alone will not fix it.
+        </p>
+        <p>
+          At CueBlocks, CueForGood and Webvory, I studied website analytics to find where visitors dropped off, gave input on
+          CRO projects, and ran A/B tests on email campaigns that improved open and click rates.
+        </p>
+        <a href="#contact" class="btn btn-primary">Add a CRO check to my free audit</a>
+      </div>
+      <div class="card cro-card">
+        <h3>What I look at first</h3>
+        <ol class="cro-list">
+          <li><strong>Where visitors leave.</strong> Your analytics show the pages and steps where people give up.</li>
+          <li><strong>Ad to page match.</strong> The page should say what the ad promised, in the same words.</li>
+          <li><strong>Steps to buy or enquire.</strong> Every extra field or click loses a few people.</li>
+          <li><strong>What to test first.</strong> One clear A/B test at a time, starting where the most money is lost.</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -330,18 +378,18 @@ const faqs = [
     </div>
   </section>
 
-  <!-- SPORTS (teaser; becomes its own page later) -->
-  <section class="section sports" id="sports" aria-labelledby="sports-h">
+  <!-- OFF THE CLOCK (teaser; becomes the blog's sports section later) -->
+  <section class="section sports" id="off-the-clock" aria-labelledby="sports-h">
     <div class="wrap sports-inner">
       <div>
-        <p class="eyebrow">Coming soon</p>
-        <h2 id="sports-h">Sports, coming to this site</h2>
+        <p class="eyebrow">Off the clock</p>
+        <h2 id="sports-h">Football, cricket and F1</h2>
         <p class="section-lead">
-          Away from work, I follow football, cricket and F1. I'm starting a sports section here with blogs and videos.
-         
+          When I'm not running campaigns, I'm following football, cricket and F1. A blog with sports writing and videos
+          is coming to this site soon.
         </p>
       </div>
-      <ul class="sport-tags" aria-label="Sports I will cover">
+      <ul class="sport-tags" aria-label="Sports I follow">
         <li>Football</li><li>Cricket</li><li>F1</li>
       </ul>
     </div>
@@ -612,6 +660,126 @@ const faqs = [
   .sticky-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; font-size: 0.95rem; }
   @media (max-width: 520px) { .sticky-inner span { font-size: 0.85rem; } }
   @media (prefers-reduced-motion: reduce) { .sticky { transition: none; } }
+
+  /* ===== Playful theme (teal, cream, coral; thick outlines) ===== */
+  @font-face {
+    font-family: 'Bricolage Fallback';
+    src: local('Arial');
+    size-adjust: 102%;
+    ascent-override: 92%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+  }
+  :root {
+    --teal: #65c1bc;
+    --teal-soft: #dcefec;
+    --cream: #f6f2e7;
+    --paper: #fffdf7;
+    --coral: #e8875a;
+    --coral-soft: #fbe1d2;
+    --coral-deep: #9f4423;
+    --ink: #16302f;
+    --ink-2: #34504e;
+    --accent: var(--coral);
+    --accent-dark: var(--coral-deep);
+    --accent-soft: var(--coral-soft);
+    --line: #16302f;
+    --bg-alt: var(--teal-soft);
+    --outline: 3px solid var(--ink);
+    --pop: 5px 5px 0 var(--ink);
+    --display: 'Bricolage Grotesque Variable', 'Bricolage Fallback', system-ui, sans-serif;
+  }
+  body { background: var(--cream); color: var(--ink); }
+  h1, h2, h3, .brand, .stat-num, .step-n, .ptag { font-family: var(--display); }
+  h2 { font-weight: 800; letter-spacing: -0.03em; }
+  a { color: var(--ink); }
+
+  .btn { border: var(--outline); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); color: var(--ink); transition: transform .12s, box-shadow .12s, background .12s; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn-primary, .btn-primary:hover { background: var(--coral); color: var(--ink); }
+  .btn-ghost, .btn-ghost:hover { background: var(--paper); border-color: var(--ink); color: var(--ink); }
+
+  .nav { background: var(--teal); border-bottom: var(--outline); backdrop-filter: none; }
+  .brand { background: var(--cream); border: var(--outline); border-radius: 12px; padding: .2rem .65rem; box-shadow: 3px 3px 0 var(--ink); font-weight: 800; }
+  .brand .dot { color: var(--coral-deep); }
+  .nav-links a { color: var(--ink); font-weight: 600; }
+  .nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .menu-btn { border: var(--outline); background: var(--cream); }
+  .mobile-menu { background: var(--cream); border-top: var(--outline); }
+
+  .hero { background: var(--teal); padding: 3.5rem 0 4rem; }
+  .eyebrow { color: var(--coral-deep); }
+  .hero .eyebrow { display: inline-block; color: var(--ink); background: var(--cream); border: 2px solid var(--ink); border-radius: 999px; padding: .3rem .8rem; }
+  .hero h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(2.3rem, 5vw, 3.8rem); margin-bottom: 1.6rem; }
+  @media (min-width: 861px) { .hl { white-space: nowrap; } }
+  .hl { color: var(--ink); background: var(--cream); border: var(--outline); border-radius: 14px; padding: 0 .2em; box-shadow: var(--pop); display: inline-block; transform: rotate(-1.5deg); margin-top: .15em; }
+  .lead { color: var(--ink); }
+  .trust li { background: rgba(246, 242, 231, .8); border: 2px solid var(--ink); border-radius: 999px; padding: .3rem .8rem; color: var(--ink); font-weight: 600; font-size: .9rem; }
+  .trust li::before { color: var(--coral-deep); }
+
+  .planet-wrap { position: relative; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 1; }
+  .planet { width: 100%; height: 100%; display: block; }
+  .planet-tags { position: absolute; inset: 0; }
+  .ptag { position: absolute; font-weight: 800; font-size: clamp(.95rem, 2.2vw, 1.25rem); text-decoration: none; color: var(--ink); background: var(--cream); border: var(--outline); border-radius: 12px; padding: .35rem .8rem; box-shadow: 4px 4px 0 var(--ink); white-space: nowrap; }
+  .ptag:hover { background: #fff; }
+  .ptag.t1 { top: 12%; left: 0; transform: rotate(-8deg); }
+  .ptag.t2 { top: 6%; right: 0; transform: rotate(7deg); background: var(--coral); }
+  .ptag.t3 { bottom: 14%; left: 2%; transform: rotate(6deg); background: var(--coral); }
+  .ptag.t4 { bottom: 10%; right: 4%; transform: rotate(-6deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .ptag { animation: bob 4s ease-in-out infinite; }
+    .ptag.t2 { animation-delay: -1s; } .ptag.t3 { animation-delay: -2s; } .ptag.t4 { animation-delay: -3s; }
+    .planet .orbit { animation: dash 18s linear infinite; }
+  }
+  @keyframes bob { 50% { translate: 0 -6px; } }
+  @keyframes dash { to { stroke-dashoffset: -220; } }
+  @media (max-width: 860px) { .planet-wrap { max-width: 340px; } }
+
+  .proof { background: var(--cream); border-top: 0; border-bottom: var(--outline); }
+  .stat-num { color: var(--coral-deep); font-weight: 800; }
+  .stat-label { color: var(--ink-2); }
+
+  .section.alt { background: var(--teal-soft); border-top: var(--outline); border-bottom: var(--outline); }
+  .section-lead { color: var(--ink-2); }
+
+  .card, .pain-btn, .pain-panel, .calc, .step, details, .contact-form, .hero-card {
+    background: var(--paper); border: var(--outline); border-radius: 16px; box-shadow: var(--pop);
+  }
+  .card p, .step p, .pain-detail p, details p { color: var(--ink-2); }
+  .pain-btn { box-shadow: 3px 3px 0 var(--ink); }
+  .pain-btn:hover { border-color: var(--ink); background: #fff; }
+  .pain-btn[aria-pressed="true"] { background: var(--coral-soft); border-color: var(--ink); box-shadow: var(--pop); }
+  .pain-detail h3, .sub-h, .t-when, .step-n { color: var(--coral-deep); }
+  .calc-out { background: var(--teal-soft); border: 2px solid var(--ink); }
+  .calc-out .big .out { color: var(--coral-deep); }
+  input, select, textarea { border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
+  input:focus, select:focus, textarea:focus { border-color: var(--ink); box-shadow: 3px 3px 0 var(--coral); }
+  :focus-visible { outline: 3px solid var(--coral-deep); outline-offset: 3px; }
+  details { box-shadow: 3px 3px 0 var(--ink); }
+  summary::after { color: var(--coral-deep); }
+
+  .cro-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
+  .cro-grid > div > p:not(.eyebrow):not(.section-lead) { color: var(--ink-2); margin: 0 0 1.5rem; }
+  .cro-list { margin: .5rem 0 0; padding-left: 1.2rem; display: grid; gap: .75rem; color: var(--ink-2); }
+  .cro-list strong { color: var(--ink); }
+  @media (max-width: 860px) { .cro-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+  .timeline { border-left: 3px solid var(--ink); }
+  .timeline li::before { border: 3px solid var(--ink); background: var(--cream); left: -8.5px; }
+  .timeline li:first-child::before { background: var(--coral); }
+
+  .sports { background: var(--coral-soft); border-top: var(--outline); border-bottom: var(--outline); }
+  .sport-tags li { border: var(--outline); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); font-family: var(--display); font-weight: 800; }
+
+  .contact { background: var(--ink); }
+  .contact h2 { color: var(--cream); }
+  .contact .section-lead, .trust.light { color: #d6e2df; }
+  .trust.light li { background: transparent; border-color: #d6e2df; color: #eef3f1; }
+  .contact-form { background: var(--cream); box-shadow: 6px 6px 0 var(--coral); border-color: var(--cream); }
+
+  .foot { background: var(--cream); border-top: var(--outline); }
+  .sticky { background: var(--cream); border-top: var(--outline); box-shadow: none; }
 </style>
 
 <script>

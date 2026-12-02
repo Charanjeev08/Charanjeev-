@@ -37,11 +37,11 @@ This file is the working brief for building this site. Claude keeps it updated w
 - Never publish the phone number or personal email from the resume.
 - Minimum ad budget: ₹1,000 per day. Reply time: 12 to 24 hours. No client testimonials yet (do not add a testimonial block until one exists).
 - Nebula store change: reworked targeting, focused locations on major cities.
-- The site is a portfolio of his work plus a place for his own projects, not only a CV. He wants a Sports section later (blogs and videos; follows football, cricket, F1). For now `/homepage#sports` is a coming-soon teaser.
+- The site is a portfolio of his work plus a place for his own projects, not only a CV. He wants a Sports section later (blogs and videos; follows football, cricket, F1). Shown as an 'Off the clock' section (`#off-the-clock`), not in the menu. Later: a Blog in the menu with a sports category ('Off the clock' or 'Game Day').
 
 ## Draft pages
 
-- `/homepage`: draft homepage built 2026-11-27 at the owner's request (design and deploy first, refine later). noindex, excluded from sitemap. Brand draft: Inter, accent green #0b7a5f, neutral greys. Placeholders (yellow dashed `.ph`) mark every fact still needed. Contact form is not wired to an inbox yet (needs FormSubmit alias). Content is hardcoded in the page for now; move to Keystatic once copy is final.
+- `/homepage`: draft homepage built 2026-11-27 at the owner's request (design and deploy first, refine later). noindex, excluded from sitemap. Design system (agreed 2026-12-02, inspired by the feel of messenger.abeto.co, not copied): teal #65c1bc, teal-soft #dcefec, cream #f6f2e7, paper #fffdf7, coral #e8875a (buttons, dark ink text on it), coral-deep #9f4423 (small accent text), ink #16302f. Headings Bricolage Grotesque Variable (self-hosted, preloaded), body Inter. 3px ink outlines, 5px offset 'sticker' shadows, 14 to 16px radius. Hero art is an original SVG planet with linked tags (Meta Ads, Content, Email, CRO). Do not change without asking. Placeholders (yellow dashed `.ph`) mark every fact still needed. Contact form is not wired to an inbox yet (needs FormSubmit alias). Content is hardcoded in the page for now; move to Keystatic once copy is final.
 
 ## Open questions / waiting on the owner
 
