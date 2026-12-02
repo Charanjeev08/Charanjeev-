@@ -613,3 +613,17 @@
   body { font-weight: 450; letter-spacing: 0.006em; }
   p, li, dd, label { font-weight: 450; }
   strong, b { font-weight: 700; }
+
+  /* Stats: 'Since 2020' anchors the left, the other three sit to the right (2026-12-02) */
+  .stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 0; align-items: center; }
+  .stat-lead { padding-right: 2.5rem; border-right: 1px solid var(--soft-line); }
+  .stat-lead .stat-num { font-size: clamp(2.6rem, 5vw, 3.8rem); }
+  .stat-rest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding-left: 2.5rem; }
+  .stat-rest .stat-num { font-size: clamp(2rem, 3.6vw, 2.8rem); }
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: 1fr; }
+    .stat-lead { padding: 0 0 1.25rem; border-right: 0; border-bottom: 1px solid var(--soft-line); }
+    .stat-rest { grid-template-columns: 1fr; gap: 1rem; padding: 1.25rem 0 0; }
+    .stat-rest .stat { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: 1rem; }
+    .stat-rest .stat-num { font-size: 2.2rem; }
+  }
