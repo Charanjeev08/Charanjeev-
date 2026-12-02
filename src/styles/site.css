@@ -558,3 +558,7 @@
   .contact .section-lead, .trust.light, .trust.light li { color: var(--ink-2); }
   .trust.light li::before { color: var(--coral-deep); }
   .contact-form, .form-success { background: var(--paper); box-shadow: 0 20px 40px -28px rgba(22, 48, 47, .45); }
+
+  .step-n { color: var(--coral-deep); }
+  .planet-tags { pointer-events: none; }
+  .planet-tags .ptag { pointer-events: auto; }

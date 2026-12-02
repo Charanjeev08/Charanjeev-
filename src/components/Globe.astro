@@ -1,0 +1,94 @@
+---
+// Revolving 3D Earth drawn on a canvas: real continents as dots on a tilted sphere.
+// Falls back to the static SVG planet underneath if JavaScript is off.
+import { landPoints } from '../lib/globe-points';
+const points = JSON.stringify(landPoints());
+---
+<canvas class="globe-canvas" data-points={points} aria-hidden="true"></canvas>
+<button type="button" class="globe-toggle" aria-pressed="false" aria-label="Pause globe animation">
+  <span class="ico-pause" aria-hidden="true">❚❚</span><span class="ico-play" aria-hidden="true">▶</span>
+</button>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.globe-canvas');
+  const toggle = document.querySelector<HTMLButtonElement>('.globe-toggle');
+  if (canvas && toggle && canvas.getContext) {
+    const wrap = canvas.closest('.planet-wrap') as HTMLElement;
+    wrap.classList.add('has-globe');
+    const raw: number[] = JSON.parse(canvas.dataset.points || '[]');
+    const n = raw.length / 2;
+    const lat = new Float32Array(n), lon = new Float32Array(n);
+    for (let i = 0; i < n; i++) { lat[i] = (raw[2 * i] / 10) * Math.PI / 180; lon[i] = (raw[2 * i + 1] / 10) * Math.PI / 180; }
+    const cosLat = lat.map(Math.cos), sinLat = lat.map(Math.sin);
+    const ctx = canvas.getContext('2d')!;
+    const tilt = 23.4 * Math.PI / 180, ct = Math.cos(tilt), st = Math.sin(tilt);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let rot = 1.4, playing = !reduce, onScreen = true, last = 0, size = 0, dpr = 1;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      size = canvas.clientWidth;
+      canvas.width = canvas.height = Math.round(size * dpr);
+    };
+    const draw = () => {
+      const S = size * dpr, c = S / 2, R = S * 0.47;
+      ctx.clearRect(0, 0, S, S);
+      // ocean
+      const g = ctx.createRadialGradient(c - R * 0.35, c - R * 0.4, R * 0.1, c, c, R);
+      g.addColorStop(0, '#5cb8c9'); g.addColorStop(0.6, '#2f8fa6'); g.addColorStop(1, '#1f6f86');
+      ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+      // land dots, front hemisphere only, bigger and brighter towards the viewer
+      const base = Math.max(1.4, R / 72);
+      for (let i = 0; i < n; i++) {
+        const l = lon[i] + rot;
+        const x = cosLat[i] * Math.sin(l), y0 = sinLat[i], z0 = cosLat[i] * Math.cos(l);
+        const y = y0 * ct - z0 * st, z = y0 * st + z0 * ct;
+        if (z <= 0) continue;
+        const r = base * (0.6 + 0.55 * z);
+        ctx.beginPath(); ctx.arc(c + x * R, c - y * R, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#8fd17f';
+        ctx.globalAlpha = 0.55 + 0.45 * z; ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      // shading and highlight for depth
+      const sh = ctx.createRadialGradient(c - R * 0.3, c - R * 0.35, R * 0.2, c, c, R);
+      sh.addColorStop(0.55, 'rgba(11,35,33,0)'); sh.addColorStop(1, 'rgba(11,35,33,0.35)');
+      ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fillStyle = sh; ctx.fill();
+      const hl = ctx.createRadialGradient(c - R * 0.42, c - R * 0.45, 0, c - R * 0.42, c - R * 0.45, R * 0.45);
+      hl.addColorStop(0, 'rgba(255,255,255,0.35)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = hl; ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fill();
+      // outline
+      ctx.lineWidth = Math.max(2, 3 * dpr); ctx.strokeStyle = '#16302f';
+      ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.stroke();
+    };
+    const frame = (t: number) => {
+      if (!playing || !onScreen || document.hidden) { last = 0; return; }
+      if (last) rot += (t - last) * (Math.PI * 2 / 30000); // one turn every 30 seconds
+      last = t; draw(); requestAnimationFrame(frame);
+    };
+    const start = () => { if (playing && onScreen && !document.hidden) { last = 0; requestAnimationFrame(frame); } };
+    const setPlaying = (p: boolean) => {
+      playing = p;
+      toggle.setAttribute('aria-pressed', String(!p));
+      toggle.setAttribute('aria-label', p ? 'Pause globe animation' : 'Play globe animation');
+      wrap.classList.toggle('globe-paused', !p);
+      start();
+    };
+    toggle.addEventListener('click', () => setPlaying(!playing));
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; start(); }).observe(canvas);
+    document.addEventListener('visibilitychange', start);
+    new ResizeObserver(() => { resize(); draw(); }).observe(canvas);
+    resize(); draw(); setPlaying(playing);
+  }
+</script>
+
+<style>
+  .globe-canvas { position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%); display: block; }
+  .globe-toggle { position: absolute; right: 2%; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .85); color: var(--ink); cursor: pointer; display: none; place-items: center; font-size: 11px; box-shadow: 0 4px 12px -6px rgba(22, 48, 47, .5); }
+  :global(.has-globe) .globe-toggle { display: grid; }
+  .globe-toggle:focus-visible { outline: 3px solid var(--coral-deep); outline-offset: 2px; }
+  .ico-play { display: none; }
+  :global(.globe-paused) .ico-play { display: inline; }
+  :global(.globe-paused) .ico-pause { display: none; }
+  :global(.has-globe) :global(.planet .land-strip), :global(.has-globe) :global(.planet .globe-flat) { visibility: hidden; }
+</style>

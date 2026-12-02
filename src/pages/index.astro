@@ -5,6 +5,7 @@ import keystaticConfig from '../../keystatic.config';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { SITE } from '../lib/site';
 import { faqSchema } from '../lib/schema';
+import Globe from '../components/Globe.astro';
 
 const reader = createReader(process.cwd(), keystaticConfig);
 const home = await reader.singletons.home.read();
@@ -142,7 +143,7 @@ const faqs = [
           </defs>
           <circle class="glow" cx="210" cy="210" r="180" fill="url(#globe-glow)" />
           <ellipse class="orbit" cx="210" cy="215" rx="196" ry="60" fill="none" stroke="#16302f" stroke-width="4" stroke-dasharray="10 12" transform="rotate(-14 210 215)" />
-          <circle cx="210" cy="210" r="126" fill="#4fb3ad" />
+          <circle class="globe-flat" cx="210" cy="210" r="126" fill="#4fb3ad" />
           <g clip-path="url(#globe-clip)">
             <g class="land-strip">
               <use href="#land" />
@@ -150,10 +151,11 @@ const faqs = [
               <use href="#land" x="-252" />
             </g>
           </g>
-          <circle cx="210" cy="210" r="126" fill="url(#globe-shade)" />
-          <ellipse cx="168" cy="160" rx="34" ry="18" fill="#ffffff" opacity=".18" transform="rotate(-30 168 160)" />
-          <circle cx="210" cy="210" r="126" fill="none" stroke="#16302f" stroke-width="4" />
+          <circle class="globe-flat" cx="210" cy="210" r="126" fill="url(#globe-shade)" />
+          <ellipse class="globe-flat" cx="168" cy="160" rx="34" ry="18" fill="#ffffff" opacity=".18" transform="rotate(-30 168 160)" />
+          <circle class="globe-flat" cx="210" cy="210" r="126" fill="none" stroke="#16302f" stroke-width="4" />
         </svg>
+        <Globe />
         <nav class="planet-tags" aria-label="What I work on">
           {planetTags.map((t) => <a href={t.href} class={`ptag ${t.cls}`}>{t.label}</a>)}
         </nav>
