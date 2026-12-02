@@ -425,7 +425,7 @@ const faqs = [
           <li>You keep full ownership of your ad account</li>
         </ul>
       </div>
-      <form class="contact-form" id="contact-form" novalidate data-alias={SITE.formsubmitAlias}>
+      <form class="contact-form" id="contact-form" novalidate>
         <label>Name<input name="name" autocomplete="name" required /></label>
         <label>Work email<input name="email" type="email" autocomplete="email" required /></label>
         <label>Website <span class="opt">(optional)</span><input name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" /></label>
@@ -822,7 +822,7 @@ const faqs = [
   document.getElementById('calc')!.addEventListener('submit', (e) => e.preventDefault());
   calc();
 
-  // contact form: sends via FormSubmit using an alias, so no email address is in the page
+  // contact form: posts to our own /api/contact, which forwards to the inbox set in Vercel
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const msg = document.getElementById('form-msg')!;
   const submitBtn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
@@ -832,27 +832,17 @@ const faqs = [
       form.reportValidity();
       return;
     }
-    const alias = form.dataset.alias;
-    if (!alias) {
-      msg.textContent = 'Preview only: this form is not connected to an inbox yet.';
-      return;
-    }
     const data = Object.fromEntries(new FormData(form).entries());
     submitBtn.disabled = true;
     msg.textContent = 'Sending...';
     try {
-      const r = await fetch(`https://formsubmit.co/ajax/${alias}`, {
+      const r = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          ...data,
-          _subject: `New audit request from ${data.name || 'the website'}`,
-          _template: 'table',
-          _captcha: 'false',
-        }),
+        body: JSON.stringify(data),
       });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && String(j.success) === 'true') {
+      if (r.ok && j.ok) {
         form.reset();
         msg.textContent = 'Thanks! Your request is in. I will reply within 12 to 24 hours.';
       } else {
