@@ -425,10 +425,11 @@ const faqs = [
           <li>You keep full ownership of your ad account</li>
         </ul>
       </div>
-      <form class="contact-form" id="contact-form" novalidate>
+      <form class="contact-form" id="contact-form" novalidate data-alias={SITE.formsubmitAlias}>
         <label>Name<input name="name" autocomplete="name" required /></label>
         <label>Work email<input name="email" type="email" autocomplete="email" required /></label>
-        <label>Website<input name="website" type="url" inputmode="url" placeholder="https://" /></label>
+        <label>Website <span class="opt">(optional)</span><input name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" /></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
         <label>Monthly ad spend
           <select name="budget" required>
             <option value="">Choose one</option>
@@ -646,6 +647,7 @@ const faqs = [
   .trust.light li::before { color: #5fd3ae; }
   .contact-form { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 1.5rem; display: grid; gap: 0.9rem; }
   .opt { font-weight: 400; color: var(--ink-2); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .form-msg { margin: 0; font-size: 0.92rem; color: var(--ink-2); min-height: 1.2em; }
   @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
 
@@ -820,16 +822,47 @@ const faqs = [
   document.getElementById('calc')!.addEventListener('submit', (e) => e.preventDefault());
   calc();
 
-  // contact form (not connected to an inbox yet)
+  // contact form: sends via FormSubmit using an alias, so no email address is in the page
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const msg = document.getElementById('form-msg')!;
-  form.addEventListener('submit', (e) => {
+  const submitBtn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
-    msg.textContent = 'Preview only: this form is not connected to an inbox yet.';
+    const alias = form.dataset.alias;
+    if (!alias) {
+      msg.textContent = 'Preview only: this form is not connected to an inbox yet.';
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    submitBtn.disabled = true;
+    msg.textContent = 'Sending...';
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${alias}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...data,
+          _subject: `New audit request from ${data.name || 'the website'}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && String(j.success) === 'true') {
+        form.reset();
+        msg.textContent = 'Thanks! Your request is in. I will reply within 12 to 24 hours.';
+      } else {
+        msg.textContent = 'Sorry, that did not send. Please try again in a minute.';
+      }
+    } catch {
+      msg.textContent = 'Sorry, that did not send. Please check your connection and try again.';
+    } finally {
+      submitBtn.disabled = false;
+    }
   });
 
   // reveal headings when on screen

@@ -10,5 +10,7 @@ export const SITE = {
   worksFor: 'Traveloflix',
   alumniOf: 'Chandigarh University',
   homeLocation: 'Mohali, Punjab, India',
+  // FormSubmit alias (random string from FormSubmit, never the email address). Empty = form shows a preview message.
+  formsubmitAlias: '',
   locale: 'en-US',
 };
