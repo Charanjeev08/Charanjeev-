@@ -277,9 +277,11 @@
     .ptag { animation: bob 4s ease-in-out infinite; }
     .ptag.t2 { animation-delay: -1s; } .ptag.t3 { animation-delay: -2s; } .ptag.t4 { animation-delay: -3s; }
     .planet .orbit { animation: dash 18s linear infinite; }
+    .planet .land-strip { animation: spin 60s linear infinite; }
   }
   @keyframes bob { 50% { translate: 0 -6px; } }
   @keyframes dash { to { stroke-dashoffset: -220; } }
+  @keyframes spin { from { transform: translateX(0); } to { transform: translateX(-252px); } }
   @media (max-width: 860px) { .planet-wrap { max-width: 340px; } }
 
   .proof { background: var(--cream); border-top: 0; border-bottom: var(--outline); }
