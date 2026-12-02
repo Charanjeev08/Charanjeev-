@@ -14,7 +14,7 @@ const counts = Object.fromEntries(SPORTS.map((s) => [s.value, posts.filter((p) =
   noindex={posts.length === 0}
   schema={[breadcrumbSchema(url, [{ name: 'Home', url: `${SITE.url}/` }, { name: 'Off the clock', url }])]}
 >
-  <section class="otc-hero">
+  <section class="night otc-hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Off the clock</span></nav>
       <p class="eyebrow">Off the clock</p>
@@ -91,31 +91,31 @@ const counts = Object.fromEntries(SPORTS.map((s) => [s.value, posts.filter((p) =
 </script>
 
 <style>
-  .otc-hero { background: var(--teal); padding: 2.5rem 0 3.5rem; border-bottom: var(--outline); }
-  .otc-hero .eyebrow { display: inline-block; color: var(--ink); background: var(--cream); border: 2px solid var(--ink); border-radius: 999px; padding: .3rem .8rem; }
+  .otc-hero { padding: 2.5rem 0 3.5rem; }
+  .otc-hero .eyebrow { color: var(--coral-light); }
   .otc-hero h1 { font-size: clamp(2.3rem, 5.5vw, 3.8rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; margin: 1rem 0; }
   .otc-hero .lead { max-width: 38rem; margin: 0; }
   .crumbs { font-size: .9rem; margin-bottom: 1.25rem; color: var(--ink); }
   .crumbs a { font-weight: 600; }
   .filters { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2rem; }
-  .chip { font: inherit; font-weight: 700; cursor: pointer; padding: .55rem 1rem; border: var(--outline); border-radius: 999px; background: var(--paper); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .chip { font: inherit; font-weight: 700; cursor: pointer; padding: .6rem 1.1rem; border: 0; border-radius: 999px; background: var(--teal-soft); color: var(--ink); }
   .chip[aria-pressed="true"] { background: var(--coral); }
-  .chip:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .chip:disabled { opacity: .5; cursor: not-allowed; }
   .chip .count { font-weight: 600; font-size: .85em; margin-left: .2rem; }
   .post-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  .post-card { padding: 0; overflow: hidden; }
+  .post-card { padding: 0; }
   .post-card[hidden] { display: none; }
   .post-link { display: block; color: var(--ink); text-decoration: none; padding: 0 0 1.25rem; height: 100%; }
   .post-link:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
-  .thumb { position: relative; aspect-ratio: 16 / 9; background: var(--teal-soft); border-bottom: var(--outline); display: grid; place-items: center; overflow: hidden; }
+  .thumb { position: relative; aspect-ratio: 16 / 9; background: var(--teal-soft); border-radius: 18px; display: grid; place-items: center; overflow: hidden; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; }
   .thumb-empty span { font-family: var(--display); font-weight: 800; font-size: 2rem; }
-  .badge-video { position: absolute; top: .6rem; left: .6rem; background: var(--coral); border: 2px solid var(--ink); border-radius: 999px; padding: .1rem .6rem; font-weight: 700; font-size: .8rem; }
-  .post-meta { display: flex; gap: .6rem; align-items: center; padding: 1rem 1.25rem .25rem; font-size: .85rem; color: var(--ink-2); }
-  .tag { background: var(--cream); border: 2px solid var(--ink); border-radius: 999px; padding: .05rem .55rem; font-weight: 700; color: var(--ink); }
-  .post-card h3 { padding: 0 1.25rem; margin: .4rem 0; font-size: 1.2rem; }
-  .post-card p { padding: 0 1.25rem; margin: 0; }
-  .empty { max-width: 40rem; padding: 2rem; }
+  .badge-video { position: absolute; top: .6rem; left: .6rem; background: var(--coral); border: 0; border-radius: 999px; padding: .1rem .6rem; font-weight: 700; font-size: .8rem; }
+  .post-meta { display: flex; gap: .6rem; align-items: center; padding: 1rem 0 .25rem; font-size: .85rem; color: var(--ink-2); }
+  .tag { background: var(--cream); border: 0; border-radius: 999px; padding: .05rem .55rem; font-weight: 700; color: var(--ink); }
+  .post-card h3 { padding: 0; margin: .4rem 0; font-size: 1.2rem; }
+  .post-card p { padding: 0; margin: 0; }
+  .empty { max-width: 40rem; padding: 2rem !important; background: var(--teal-soft) !important; border-radius: 24px !important; }
   .empty h3 { font-size: 1.5rem; margin: 0 0 .5rem; }
   .empty p { margin: 0 0 1.25rem; }
   .otc-cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
