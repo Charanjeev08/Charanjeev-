@@ -1,10 +1,14 @@
-// Single source of truth for site-wide facts. Placeholders until Phase 0.
+// Single source of truth for site-wide facts. Confirmed from the owner's resume (2026-12-02).
 export const SITE = {
   url: 'https://www.charanjeev.com',
-  name: 'Charanjeev',
-  personName: 'Charanjeev', // TODO: full name from Phase 0
-  jobTitle: '', // TODO: from Phase 0
-  defaultDescription: 'Personal site of Charanjeev. Coming soon.',
-  sameAs: [] as string[], // TODO: LinkedIn and other profiles
+  name: 'Charanjeev Singh',
+  personName: 'Charanjeev Singh',
+  jobTitle: 'Performance Marketing and Meta Ads Specialist',
+  defaultDescription: 'Charanjeev Singh, performance marketing and Meta ads specialist based in Mohali, India.',
+  linkedin: 'https://www.linkedin.com/in/charanjeev-singh-4656a9134',
+  sameAs: ['https://www.linkedin.com/in/charanjeev-singh-4656a9134'] as string[],
+  worksFor: 'Traveloflix',
+  alumniOf: 'Chandigarh University',
+  homeLocation: 'Mohali, Punjab, India',
   locale: 'en-US',
 };

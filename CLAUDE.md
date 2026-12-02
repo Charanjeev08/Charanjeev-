@@ -27,8 +27,14 @@ This file is the working brief for building this site. Claude keeps it updated w
 
 ## Facts about the owner (confirmed)
 
-- Performance marketing and Meta ads specialist, based in Mohali (Punjab, India). Works remotely.
-- Name: Charanjeev (confirmed 2026-12-02).
+- Name: Charanjeev Singh. Performance marketing and Meta ads specialist, based in Mohali (Punjab, India). Works remotely. (Resume address says Ambala, Haryana; owner said Mohali, site uses Mohali.)
+- LinkedIn: https://www.linkedin.com/in/charanjeev-singh-4656a9134
+- Experience (from resume, plus owner's update 2026-12-02): Marketing Manager, Traveloflix (June 2026 to present); Social Media Manager, Webvory, Mohali (Dec 2025 to May 2026); Digital Marketing Analyst, CueForGood, Chandigarh (Jan 2024 to Dec 2025); Digital Marketing Analyst, CueBlocks, Mohali (Jan 2022 to Jan 2024); Digital Marketing Executive, PPC Champ, Chandigarh (Jan 2020 to Jan 2022); Video Journalist, Ghaint Punjab YouTube channel (2019 to 2020).
+- Education: Bachelor's in Journalism and Mass Communication, Chandigarh University (2018).
+- Certifications: HubSpot Academy Content Marketing, Email Marketing, Social Media Marketing II (2025).
+- Only quantified result so far: Nebula store (online store), Meta ads and social media management since March 2022; daily sales from 1 to 8 on the same budget.
+- Skills: social media, email (Mailchimp, Constant Contact), A/B testing, analytics, CRO, influencer outreach.
+- Never publish the phone number or personal email from the resume.
 
 ## Draft pages
 
@@ -37,7 +43,7 @@ This file is the working brief for building this site. Claude keeps it updated w
 ## Open questions / waiting on the owner
 
 - Phase 0 answers (section 1 below), when the owner is ready.
-- Resume details for `/homepage` placeholders: years, ad spend managed, results, clients/logos, case studies, testimonials, LinkedIn URL, minimum budget, pricing model, reply time.
+- Still needed for `/homepage`: a testimonial, minimum budget, pricing model, reply time, what changed for Nebula store, and whether the site is for freelance clients alongside the Traveloflix job or for job offers.
 - Where contact form leads should go (FormSubmit needs the inbox address, set up by the owner, never published in source).
 
 ---

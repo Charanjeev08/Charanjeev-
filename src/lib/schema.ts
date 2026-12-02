@@ -11,6 +11,10 @@ export function personSchema() {
     url: SITE.url,
     ...(SITE.jobTitle ? { jobTitle: SITE.jobTitle } : {}),
     ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
+    worksFor: { '@type': 'Organization', name: SITE.worksFor },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: SITE.alumniOf },
+    homeLocation: { '@type': 'Place', name: SITE.homeLocation },
+    knowsAbout: ['Meta Ads', 'Facebook advertising', 'Instagram advertising', 'Performance marketing', 'Social media marketing', 'Email marketing', 'Conversion rate optimization'],
   };
 }
 

@@ -2,11 +2,13 @@
 // DRAFT homepage for review. noindex until content is final.
 // Anything inside <span class="ph"> is a placeholder that needs real info from the owner.
 import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
 
 const nav = [
   { href: '#services', label: 'Services' },
   { href: '#calculator', label: 'ROAS calculator' },
   { href: '#process', label: 'How I work' },
+  { href: '#experience', label: 'Experience' },
   { href: '#faq', label: 'FAQ' },
 ];
 
@@ -44,11 +46,11 @@ const pains = [
 ];
 
 const services = [
-  { title: 'Meta Ads management', body: 'Facebook and Instagram campaigns planned, launched and managed every week, with budgets set by return, not habit.' },
-  { title: 'Ad account audit', body: 'A full review of structure, targeting, creatives, tracking and spend, with a prioritised list of fixes.' },
-  { title: 'Tracking setup', body: 'Meta Pixel and Conversions API set up and checked, so purchases and leads are counted once and counted right.' },
-  { title: 'Creative testing', body: 'A simple system for testing hooks, formats and offers, so you learn what sells and keep a supply of fresh ads.' },
-  { title: 'Performance marketing strategy', body: 'Funnel, offer and channel planning that ties ad spend to revenue targets you can actually check.' },
+  { title: 'Meta Ads management', body: 'Facebook and Instagram campaigns planned, launched and managed every week, with budgets set by what each campaign returns.' },
+  { title: 'Ad account audit', body: 'A full review of your campaigns, targeting, creatives and spend, with a short list of fixes in order of impact.' },
+  { title: 'Social media management', body: 'Content plans and posts that support your ads, built from what your audience already responds to.' },
+  { title: 'Email marketing and automation', body: 'Campaigns and automated flows in tools like Mailchimp and Constant Contact, A/B tested for better open and click rates.' },
+  { title: 'Analytics and conversion rate optimization', body: 'I study your site analytics to find where visitors drop off, then suggest changes that turn more of them into buyers.' },
 ];
 
 const steps = [
@@ -56,6 +58,21 @@ const steps = [
   { n: '02', title: 'Plan', body: 'We agree on goals, budget and the first round of changes, with targets written down.' },
   { n: '03', title: 'Launch and test', body: 'I rebuild or adjust campaigns, launch new creatives, and test one clear idea at a time.' },
   { n: '04', title: 'Report and scale', body: 'You get a short, plain report. Budget moves to what works, and we scale it step by step.' },
+];
+
+
+const experience = [
+  { role: 'Marketing Manager', org: 'Traveloflix', when: 'June 2026 to present', where: '' },
+  { role: 'Social Media Manager', org: 'Webvory', when: 'December 2025 to May 2026', where: 'Mohali' },
+  { role: 'Digital Marketing Analyst', org: 'CueForGood', when: 'January 2024 to December 2025', where: 'Chandigarh' },
+  { role: 'Digital Marketing Analyst', org: 'CueBlocks', when: 'January 2022 to January 2024', where: 'Mohali' },
+  { role: 'Digital Marketing Executive', org: 'PPC Champ', when: 'January 2020 to January 2022', where: 'Chandigarh' },
+];
+
+const certs = [
+  'Content Marketing, HubSpot Academy',
+  'Email Marketing, HubSpot Academy',
+  'Social Media Marketing II, HubSpot Academy',
 ];
 
 const faqs = [
@@ -68,14 +85,14 @@ const faqs = [
 ];
 ---
 <Base
-  title="Charanjeev | Meta Ads and Performance Marketing Specialist"
-  description="Charanjeev is a performance marketing and Meta ads specialist in Mohali. Facebook and Instagram ads managed for sales and leads you can measure."
+  title="Charanjeev Singh | Meta Ads and Performance Marketing Specialist"
+  description="Charanjeev Singh is a performance marketing and Meta ads specialist in Mohali. Facebook and Instagram ads run for sales you can measure."
   noindex={true}
   chrome={false}
 >
   <header class="nav" slot="header">
     <div class="wrap nav-inner">
-      <a href="/homepage" class="brand">Charanjeev<span class="dot">.</span></a>
+      <a href="/homepage" class="brand">Charanjeev Singh<span class="dot">.</span></a>
       <nav aria-label="Main">
         <ul class="nav-links">
           {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
@@ -101,7 +118,7 @@ const faqs = [
         <p class="eyebrow">Meta Ads · Performance Marketing · Mohali, India</p>
         <h1>Meta ads that <span class="hl">pay for themselves</span></h1>
         <p class="lead">
-          I'm Charanjeev, a performance marketing specialist. I plan, run and fix Facebook and Instagram ad campaigns
+          I'm Charanjeev Singh, a performance marketing specialist with six years in digital marketing. I plan, run and fix Facebook and Instagram ad campaigns
           for businesses that need sales and leads they can count. Clear tracking, steady testing, and plain reports.
         </p>
         <div class="hero-ctas">
@@ -109,9 +126,9 @@ const faqs = [
           <a href="#calculator" class="btn btn-ghost">Try the ROAS calculator</a>
         </div>
         <ul class="trust">
-          <li>Meta Ads specialist</li>
+          <li>In digital marketing since 2020</li>
+          <li>Marketing Manager at Traveloflix</li>
           <li>Based in Mohali, works remotely</li>
-          <li><span class="ph">[Add: years of experience or ad spend managed]</span></li>
         </ul>
       </div>
       <div class="hero-card" aria-label="Example of a weekly report summary">
@@ -132,12 +149,12 @@ const faqs = [
     <div class="wrap">
       <h2 id="proof-h" class="sr-only">Results and clients</h2>
       <div class="stats">
-        <div class="stat"><span class="ph">[Add stat]</span><span class="stat-label">e.g. ad spend managed</span></div>
-        <div class="stat"><span class="ph">[Add stat]</span><span class="stat-label">e.g. average ROAS for clients</span></div>
-        <div class="stat"><span class="ph">[Add stat]</span><span class="stat-label">e.g. brands worked with</span></div>
-        <div class="stat"><span class="ph">[Add stat]</span><span class="stat-label">e.g. years in performance marketing</span></div>
+        <div class="stat"><span class="stat-num">8x</span><span class="stat-label">daily sales for an online store, on the same ad budget</span></div>
+        <div class="stat"><span class="stat-num">Since 2020</span><span class="stat-label">working in digital marketing</span></div>
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label">marketing roles across agencies and brands</span></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">HubSpot Academy certifications</span></div>
       </div>
-      <p class="logos-note"><span class="ph">[Add: client or employer logos you are allowed to show]</span></p>
+      <p class="logos-note"><span class="logos-label">Where I've worked:</span> Traveloflix · Webvory · CueForGood · CueBlocks · PPC Champ</p>
     </div>
   </section>
 
@@ -243,22 +260,49 @@ const faqs = [
     <div class="wrap">
       <p class="eyebrow">Selected work</p>
       <h2 id="work-h" class="reveal">Results from real accounts</h2>
-      <div class="cards two">
-        <article class="card case">
-          <p class="case-tag"><span class="ph">[Add: industry, e.g. D2C skincare]</span></p>
-          <h3><span class="ph">[Add: result headline, e.g. ROAS from 1.8 to 3.1 in 90 days]</span></h3>
-          <p><span class="ph">[Add: 2 sentences on the situation and what you changed]</span></p>
-        </article>
-        <article class="card case">
-          <p class="case-tag"><span class="ph">[Add: industry, e.g. real estate leads]</span></p>
-          <h3><span class="ph">[Add: result headline, e.g. cost per qualified lead down 40%]</span></h3>
-          <p><span class="ph">[Add: 2 sentences on the situation and what you changed]</span></p>
-        </article>
-      </div>
+      <article class="card case case-feature">
+        <p class="case-tag">Online store · Meta ads and social media · March 2022 to present</p>
+        <h3>Nebula store: daily sales from 1 to 8, on the same budget</h3>
+        <p>
+          I have run Nebula store's Meta ads and social media since March 2022. Without raising the ad budget,
+          daily sales grew from about one order a day to eight.
+        </p>
+        <p class="case-note"><span class="ph">[Optional: add what you changed, e.g. new creatives, audiences or offers]</span></p>
+      </article>
       <figure class="quote">
         <blockquote><span class="ph">[Add: a real client testimonial or LinkedIn recommendation]</span></blockquote>
         <figcaption><span class="ph">[Name, role, company]</span></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience" aria-labelledby="exp-h">
+    <div class="wrap exp-grid">
+      <div>
+        <p class="eyebrow">Experience</p>
+        <h2 id="exp-h" class="reveal">Six years in digital marketing</h2>
+        <p class="section-lead">
+          I have worked in agencies and in-house teams around Mohali and Chandigarh, across social media, email, analytics
+          and paid ads. Before that, I was a video journalist for the Ghaint Punjab YouTube channel.
+        </p>
+        <h3 class="sub-h">Education</h3>
+        <p class="muted">Bachelor's in Journalism and Mass Communication, Chandigarh University</p>
+        <h3 class="sub-h">Certifications</h3>
+        <ul class="cert-list">
+          {certs.map((c) => <li>{c}</li>)}
+        </ul>
+        <p><a href={SITE.linkedin} rel="me noopener" target="_blank">See my full profile on LinkedIn</a></p>
+      </div>
+      <ol class="timeline">
+        {experience.map((e) => (
+          <li>
+            <p class="t-when">{e.when}</p>
+            <h3>{e.role}, {e.org}</h3>
+            {e.where && <p class="muted">{e.where}, India</p>}
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -314,8 +358,8 @@ const faqs = [
 
   <footer class="foot" slot="footer">
     <div class="wrap foot-inner">
-      <p>&copy; {new Date().getFullYear()} Charanjeev · Performance marketing and Meta ads · Mohali, Punjab, India</p>
-      <p><span class="ph">[Add: LinkedIn and other profile links]</span></p>
+      <p>&copy; {new Date().getFullYear()} Charanjeev Singh · Performance marketing and Meta ads · Mohali, Punjab, India</p>
+      <p><a href={SITE.linkedin} rel="me noopener" target="_blank">LinkedIn</a></p>
     </div>
   </footer>
 
@@ -408,7 +452,22 @@ const faqs = [
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .stat { display: flex; flex-direction: column; gap: 0.35rem; font-size: 1.1rem; }
   .stat-label { font-size: 0.85rem; color: var(--ink-2); }
-  .logos-note { margin: 1.25rem 0 0; font-size: 0.95rem; }
+  .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; line-height: 1.1; }
+  .logos-note { margin: 1.5rem 0 0; font-size: 0.98rem; color: var(--ink); font-weight: 600; }
+  .logos-label { color: var(--ink-2); font-weight: 500; margin-right: 0.4rem; }
+  .case-feature { max-width: 48rem; }
+  .case-feature p + p { margin-top: 0.75rem; }
+  .muted { color: var(--ink-2); margin: 0; }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .sub-h { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-dark); margin: 1.5rem 0 0.4rem; }
+  .cert-list { margin: 0 0 1.25rem; padding-left: 1.1rem; color: var(--ink-2); }
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 1.5rem 1.5rem; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 0.35rem; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+  .timeline li:first-child::before { background: var(--accent); }
+  .timeline h3 { margin: 0.15rem 0; }
+  .t-when { margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--accent-dark); }
+  @media (max-width: 860px) { .exp-grid { grid-template-columns: 1fr; gap: 2rem; } }
   @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } }
 
   /* sections */
