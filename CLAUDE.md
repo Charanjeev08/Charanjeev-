@@ -4,12 +4,12 @@ This file is the working brief for building this site. Claude keeps it updated w
 
 ## Status
 
-- **Current phase:** Phase 1 (Scaffold and deploy). The owner asked to set up GitHub and Vercel first; design and content (Phase 0 discovery onward) come later.
+- **Current phase:** Phase 1 complete (2026-12-02). Next: fill `/homepage` from the owner's resume, then make it the real homepage (Phase 2).
 - Skeleton site is built: Astro 7 + Keystatic (homepage singleton) + Vercel adapter, base layout with SEO head and shared Person/WebSite schema, robots.txt, sitemap.
 - Live on Vercel at https://charanjeev.vercel.app (verified 2026-11-27: homepage, robots.txt, sitemap, /keystatic all return 200).
 - GitHub App `charanjeev-keystatic` created and installed on the repo; its four env vars are saved in Vercel (Production).
 - Custom domain live (verified 2026-12-02): https://www.charanjeev.com serves the site with a Let's Encrypt certificate; charanjeev.com and http redirect (308) to it. GoDaddy DNS: A @ 216.198.79.1, CNAME www 310bf524365aaf46.vercel-dns-017.com. Old GoDaddy Website Builder A record replaced.
-- Next: confirm Keystatic login and a test edit work on www.charanjeev.com (needs the www redirect URI on the GitHub App).
+- Keystatic editing verified on www.charanjeev.com (2026-12-02): owner logged in, saved the Homepage singleton, commit landed on the branch and Vercel redeployed it live. GitHub App has redirect URIs for both charanjeev.vercel.app and www.charanjeev.com.
 - Note: GitHub now labels the OAuth callback field "Redirect URI", and client secrets live under the app's "Credentials" tab.
 
 ## Decisions log
