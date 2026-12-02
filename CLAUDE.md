@@ -22,12 +22,12 @@ This file is the working brief for building this site. Claude keeps it updated w
 | 2026-11-27 | Vercel project connected; deploys at charanjeev.vercel.app. Cloud environment `Charanjeev-` allows Claude to reach charanjeev.vercel.app and charanjeev.com for testing. |
 | 2026-11-27 | Keystatic login failed with `bad_verification_code` because the browser hit the OAuth callback twice (codes are single-use). Fix: `src/pages/api/keystatic/github/oauth/callback.ts` wraps Keystatic's handler, returns a small page whose script POSTs the code once (so background loaders cannot use it up), caches results per code for 5 minutes and replays them, falls through to /keystatic if a login cookie already exists, and adds `redirect_uri` to the token exchange. Keep this file. |
 | 2026-11-27 | Root cause of the Keystatic login failures: `KEYSTATIC_SECRET` was shorter than 32 characters, so Keystatic crashed after GitHub accepted the login and the browser's retry reused the single-use code. Always generate it with `openssl rand -hex 32`. |
-| 2026-11-27 | Domain assumed `charanjeev.com` in `astro.config.mjs`, `src/lib/site.ts` and `public/robots.txt`. Confirm with owner. |
+| 2026-12-02 | Domain confirmed: charanjeev.com (registered at GoDaddy). Vercel set to redirect apex to www, so the canonical origin is `https://www.charanjeev.com` in `astro.config.mjs`, `src/lib/site.ts` and `public/robots.txt`. GitHub App needs the www redirect URI for Keystatic login. |
 
 ## Facts about the owner (confirmed)
 
 - Performance marketing and Meta ads specialist, based in Mohali (Punjab, India). Works remotely.
-- Owner may have typed the name as "Chiranjeev" once; site uses "Charanjeev". Confirm spelling.
+- Name: Charanjeev (confirmed 2026-12-02).
 
 ## Draft pages
 
@@ -36,7 +36,6 @@ This file is the working brief for building this site. Claude keeps it updated w
 ## Open questions / waiting on the owner
 
 - Phase 0 answers (section 1 below), when the owner is ready.
-- Confirm the domain (`charanjeev.com`?) and whether they own it yet.
 - Resume details for `/homepage` placeholders: years, ad spend managed, results, clients/logos, case studies, testimonials, LinkedIn URL, minimum budget, pricing model, reply time.
 - Where contact form leads should go (FormSubmit needs the inbox address, set up by the owner, never published in source).
 

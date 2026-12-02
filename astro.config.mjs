@@ -16,7 +16,7 @@ const placeholderRedirects = {
 };
 
 export default defineConfig({
-  site: 'https://charanjeev.com',
+  site: 'https://www.charanjeev.com',
   output: 'static',
   adapter: vercel(),
   trailingSlash: 'never',

@@ -1,6 +1,6 @@
 // Single source of truth for site-wide facts. Placeholders until Phase 0.
 export const SITE = {
-  url: 'https://charanjeev.com',
+  url: 'https://www.charanjeev.com',
   name: 'Charanjeev',
   personName: 'Charanjeev', // TODO: full name from Phase 0
   jobTitle: '', // TODO: from Phase 0
