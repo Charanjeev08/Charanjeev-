@@ -10,5 +10,7 @@ export const SITE = {
   worksFor: 'Traveloflix',
   alumniOf: 'Chandigarh University',
   homeLocation: 'Mohali, Punjab, India',
+  // FormSubmit random code for the owner's inbox (from the activation link). Not the email address.
+  formsubmitAlias: '716b94ce90666709da906ffadfb0020c',
   locale: 'en-US',
 };

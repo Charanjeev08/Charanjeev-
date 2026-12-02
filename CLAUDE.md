@@ -48,8 +48,7 @@ This file is the working brief for building this site. Claude keeps it updated w
 - Phase 0 answers (section 1 below), when the owner is ready.
 - Pricing: fixed monthly fee for smaller budgets, percentage of ad spend for larger budgets; exact quote after the free audit.
 - Contact form: owner approved using his Gmail with FormSubmit (2026-12-02). FormSubmit does not answer requests from the cloud environment, but the activation email did reach the owner. After activation, use the random FormSubmit alias in the form, never the email.
-- Contact form posts to `/api/contact` (src/pages/api/contact.ts), which forwards to FormSubmit using the inbox in the Vercel env var `CONTACT_EMAIL` (set by the owner; never in code). Honeypot `_honey` drops bots. FormSubmit is activated for the owner's Gmail and delivers server-side requests.
-- `CONTACT_EMAIL` added in Vercel (Secret, Production) on 2026-12-02.
+- Contact form posts from the visitor's browser to FormSubmit AJAX using the random code in `SITE.formsubmitAlias` (no email in code). A server-side relay was tried and dropped: FormSubmit is behind Cloudflare's bot check, which returns 403 'Just a moment' to Vercel's servers. The `CONTACT_EMAIL` env var in Vercel is no longer used. Honeypot `_honey` drops bots.
 - Still needed: live test, then make `/homepage` the main homepage.
 - Where contact form leads should go (FormSubmit needs the inbox address, set up by the owner, never published in source).
 

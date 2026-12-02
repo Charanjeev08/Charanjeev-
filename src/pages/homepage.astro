@@ -425,7 +425,7 @@ const faqs = [
           <li>You keep full ownership of your ad account</li>
         </ul>
       </div>
-      <form class="contact-form" id="contact-form" novalidate>
+      <form class="contact-form" id="contact-form" novalidate data-alias={SITE.formsubmitAlias}>
         <label>Name<input name="name" autocomplete="name" required /></label>
         <label>Work email<input name="email" type="email" autocomplete="email" required /></label>
         <label>Website <span class="opt">(optional)</span><input name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" /></label>
@@ -822,7 +822,8 @@ const faqs = [
   document.getElementById('calc')!.addEventListener('submit', (e) => e.preventDefault());
   calc();
 
-  // contact form: posts to our own /api/contact, which forwards to the inbox set in Vercel
+  // contact form: posts from the visitor's browser to FormSubmit using a random code, so no email address is in the page
+  // (FormSubmit's Cloudflare check blocks server-to-server requests, so this cannot run on Vercel's server)
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const msg = document.getElementById('form-msg')!;
   const submitBtn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
@@ -836,13 +837,25 @@ const faqs = [
     submitBtn.disabled = true;
     msg.textContent = 'Sending...';
     try {
-      const r = await fetch('/api/contact', {
+      if (data._honey) { form.reset(); msg.textContent = 'Thanks!'; return; }
+      delete data._honey;
+      const r = await fetch(`https://formsubmit.co/ajax/${form.dataset.alias}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          Name: data.name,
+          Email: data.email,
+          Website: data.website || '(not given)',
+          'Monthly ad spend': data.budget || '(not given)',
+          Note: data.note || '(none)',
+          _replyto: data.email,
+          _subject: `New audit request from ${data.name}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
       });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) {
+      if (r.ok && String(j.success) === 'true') {
         form.reset();
         msg.textContent = 'Thanks! Your request is in. I will reply within 12 to 24 hours.';
       } else {
