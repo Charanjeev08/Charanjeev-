@@ -9,6 +9,7 @@ const nav = [
   { href: '#calculator', label: 'ROAS calculator' },
   { href: '#process', label: 'How I work' },
   { href: '#experience', label: 'Experience' },
+  { href: '#content', label: 'Content' },
   { href: '#faq', label: 'FAQ' },
 ];
 
@@ -78,10 +79,9 @@ const certs = [
 const faqs = [
   { q: 'What does a performance marketing specialist do?', a: 'A performance marketing specialist runs paid ads that are judged on measurable results, such as purchases, leads or return on ad spend. I focus on Meta ads, which means Facebook and Instagram.' },
   { q: 'Do you only work with businesses in Mohali?', a: 'No. I am based in Mohali, near Chandigarh, and I work with businesses remotely. Calls happen over video.' },
-  { q: 'What is the minimum ad budget you work with?', a: '<span class="ph">[Add: your minimum monthly ad spend, e.g. ₹50,000]</span>' },
+  { q: 'What is the minimum ad budget you work with?', a: 'I work with ad budgets from ₹1,000 a day, which is about ₹30,000 a month. Below that, Meta has too little data to learn from, and results are hard to judge.' },
   { q: 'How soon will I see results?', a: 'Tracking fixes and account clean-up often show in the data within the first couple of weeks. Steady, reliable improvement in cost per result usually takes one to three months of testing. I will tell you honestly what to expect after the audit.' },
   { q: 'Who owns the ad account?', a: 'You do. I work inside your Business Manager with partner access, so your account, data and audiences always stay yours.' },
-  { q: 'How much do you charge?', a: '<span class="ph">[Add: how your pricing works, e.g. a fixed monthly fee, or a fee based on ad spend]</span>' },
 ];
 ---
 <Base
@@ -115,7 +115,7 @@ const faqs = [
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Meta Ads · Performance Marketing · Mohali, India</p>
+        <p class="eyebrow">Meta Ads · Performance Marketing · Content · Mohali, India</p>
         <h1>Meta ads that <span class="hl">pay for themselves</span></h1>
         <p class="lead">
           I'm Charanjeev Singh, a performance marketing specialist with six years in digital marketing. I plan, run and fix Facebook and Instagram ad campaigns
@@ -259,7 +259,7 @@ const faqs = [
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <p class="eyebrow">Selected work</p>
-      <h2 id="work-h" class="reveal">Results from real accounts</h2>
+      <h2 id="work-h" class="reveal">A result from a real account</h2>
       <article class="card case case-feature">
         <p class="case-tag">Online store · Meta ads and social media · March 2022 to present</p>
         <h3>Nebula store: daily sales from 1 to 8, on the same budget</h3>
@@ -267,12 +267,8 @@ const faqs = [
           I have run Nebula store's Meta ads and social media since March 2022. Without raising the ad budget,
           daily sales grew from about one order a day to eight.
         </p>
-        <p class="case-note"><span class="ph">[Optional: add what you changed, e.g. new creatives, audiences or offers]</span></p>
+        <p><strong>What I changed:</strong> I reworked the targeting and focused the location settings on major cities, so the same budget reached the people most likely to buy.</p>
       </article>
-      <figure class="quote">
-        <blockquote><span class="ph">[Add: a real client testimonial or LinkedIn recommendation]</span></blockquote>
-        <figcaption><span class="ph">[Name, role, company]</span></figcaption>
-      </figure>
     </div>
   </section>
 
@@ -306,6 +302,50 @@ const faqs = [
     </div>
   </section>
 
+  <!-- CONTENT & VIDEO -->
+  <section class="section alt" id="content" aria-labelledby="content-h">
+    <div class="wrap">
+      <p class="eyebrow">Content and video</p>
+      <h2 id="content-h" class="reveal content-h">I started on the content side</h2>
+      <div class="cards two">
+        <article class="card">
+          <p class="case-tag">Video journalist · Ghaint Punjab YouTube channel · 2019 to 2020</p>
+          <h3>Interviews, research and video promotion</h3>
+          <p>
+            Before ads, I worked as a video journalist for the Ghaint Punjab YouTube channel in Chandigarh.
+            I interviewed local artists and community leaders, researched trending topics for new videos,
+            and ran the social accounts that promoted each release.
+          </p>
+        </article>
+        <article class="card">
+          <p class="case-tag">Why it matters for your ads</p>
+          <h3>Ads are content first</h3>
+          <p>
+            On Facebook and Instagram, the ad itself decides most of the result. Knowing how to find a story,
+            film it and get people to watch it is the same skill that makes an ad worth stopping for.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPORTS (teaser; becomes its own page later) -->
+  <section class="section sports" id="sports" aria-labelledby="sports-h">
+    <div class="wrap sports-inner">
+      <div>
+        <p class="eyebrow">Coming soon</p>
+        <h2 id="sports-h">Sports, coming to this site</h2>
+        <p class="section-lead">
+          Away from work, I follow football, cricket and F1. I'm starting a sports section here with blogs and videos.
+         
+        </p>
+      </div>
+      <ul class="sport-tags" aria-label="Sports I will cover">
+        <li>Football</li><li>Cricket</li><li>F1</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section alt" id="faq" aria-labelledby="faq-h">
     <div class="wrap narrow">
@@ -332,7 +372,7 @@ const faqs = [
           I would make first. No obligation.
         </p>
         <ul class="trust light">
-          <li>Reply within <span class="ph">[Add: e.g. 1 working day]</span></li>
+          <li>Reply within 12 to 24 hours</li>
           <li>You keep full ownership of your ad account</li>
         </ul>
       </div>
@@ -343,10 +383,11 @@ const faqs = [
         <label>Monthly ad spend
           <select name="budget" required>
             <option value="">Choose one</option>
-            <option>Under ₹50,000</option>
-            <option>₹50,000 to ₹2,00,000</option>
-            <option>₹2,00,000 to ₹10,00,000</option>
-            <option>Over ₹10,00,000</option>
+            <option>Under ₹30,000 a month</option>
+            <option>₹30,000 to ₹1,00,000 a month</option>
+            <option>₹1,00,000 to ₹3,00,000 a month</option>
+            <option>Over ₹3,00,000 a month</option>
+            <option>Not running ads yet</option>
           </select>
         </label>
         <label>Anything I should know? <span class="opt">(optional)</span><textarea name="note" rows="3"></textarea></label>
@@ -466,6 +507,12 @@ const faqs = [
   .timeline li::before { content: ""; position: absolute; left: -7px; top: 0.35rem; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
   .timeline li:first-child::before { background: var(--accent); }
   .timeline h3 { margin: 0.15rem 0; }
+  .content-h { margin-bottom: 1.75rem; }
+  .sports { background: var(--accent-soft); }
+  .sports-inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .sports .section-lead { margin-bottom: 0; }
+  .sport-tags { list-style: none; display: flex; gap: 0.6rem; flex-wrap: wrap; padding: 0; margin: 0; }
+  .sport-tags li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 1rem; font-weight: 700; color: var(--accent-dark); }
   .t-when { margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--accent-dark); }
   @media (max-width: 860px) { .exp-grid { grid-template-columns: 1fr; gap: 2rem; } }
   @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } }

@@ -35,6 +35,9 @@ This file is the working brief for building this site. Claude keeps it updated w
 - Only quantified result so far: Nebula store (online store), Meta ads and social media management since March 2022; daily sales from 1 to 8 on the same budget.
 - Skills: social media, email (Mailchimp, Constant Contact), A/B testing, analytics, CRO, influencer outreach.
 - Never publish the phone number or personal email from the resume.
+- Minimum ad budget: ₹1,000 per day. Reply time: 12 to 24 hours. No client testimonials yet (do not add a testimonial block until one exists).
+- Nebula store change: reworked targeting, focused locations on major cities.
+- The site is a portfolio of his work plus a place for his own projects, not only a CV. He wants a Sports section later (blogs and videos; follows football, cricket, F1). For now `/homepage#sports` is a coming-soon teaser.
 
 ## Draft pages
 
@@ -43,7 +46,7 @@ This file is the working brief for building this site. Claude keeps it updated w
 ## Open questions / waiting on the owner
 
 - Phase 0 answers (section 1 below), when the owner is ready.
-- Still needed for `/homepage`: a testimonial, minimum budget, pricing model, reply time, what changed for Nebula store, and whether the site is for freelance clients alongside the Traveloflix job or for job offers.
+- Still needed for `/homepage`: pricing model (FAQ removed until known), contact form inbox (FormSubmit activation needs owner approval), go-ahead to make it the main homepage.
 - Where contact form leads should go (FormSubmit needs the inbox address, set up by the owner, never published in source).
 
 ---
