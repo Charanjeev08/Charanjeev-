@@ -10,12 +10,14 @@ interface Props {
   noindex?: boolean;
   /** false hides the default header and footer, for pages that draw their own. */
   chrome?: boolean;
+  /** Extra JSON-LD nodes (FAQPage, Service, ...) added to the shared @graph. */
+  schema?: object[];
 }
 
-const { title, description = SITE.defaultDescription, noindex = false, chrome = true } = Astro.props;
+const { title, description = SITE.defaultDescription, noindex = false, chrome = true, schema = [] } = Astro.props;
 // Canonical uses the path only, so query parameters never create duplicates.
 const canonical = new URL(Astro.url.pathname, SITE.url).href.replace(/\/$/, '') || SITE.url;
-const jsonLd = graph(webPageSchema({ url: canonical, title, description }));
+const jsonLd = graph(webPageSchema({ url: canonical, title, description }), ...schema);
 ---
 <!doctype html>
 <html lang="en">

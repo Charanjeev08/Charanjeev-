@@ -4,7 +4,7 @@ This file is the working brief for building this site. Claude keeps it updated w
 
 ## Status
 
-- **Current phase:** Phase 1 complete (2026-12-02). Next: fill `/homepage` from the owner's resume, then make it the real homepage (Phase 2).
+- **Current phase:** Phase 2 homepage live at `/` (2026-12-02), indexable. `/homepage` redirects to `/`. Hero text (eyebrow, headline parts, intro, trust points) is editable in Keystatic; the rest of the homepage copy is still in `src/pages/index.astro`. Next ideas: move remaining homepage copy into Keystatic, case studies (Phase 3), blog with an 'Off the clock' sports category.
 - Skeleton site is built: Astro 7 + Keystatic (homepage singleton) + Vercel adapter, base layout with SEO head and shared Person/WebSite schema, robots.txt, sitemap.
 - Live on Vercel at https://charanjeev.vercel.app (verified 2026-11-27: homepage, robots.txt, sitemap, /keystatic all return 200).
 - GitHub App `charanjeev-keystatic` created and installed on the repo; its four env vars are saved in Vercel (Production).
@@ -39,9 +39,9 @@ This file is the working brief for building this site. Claude keeps it updated w
 - Nebula store change: reworked targeting, focused locations on major cities.
 - The site is a portfolio of his work plus a place for his own projects, not only a CV. He wants a Sports section later (blogs and videos; follows football, cricket, F1). Shown as an 'Off the clock' section (`#off-the-clock`), not in the menu. Later: a Blog in the menu with a sports category ('Off the clock' or 'Game Day').
 
-## Draft pages
+## Homepage
 
-- `/homepage`: draft homepage built 2026-11-27 at the owner's request (design and deploy first, refine later). noindex, excluded from sitemap. Design system (approved by owner 2026-12-02; Business Insider reference dropped; inspired by the feel of messenger.abeto.co, not copied): teal #65c1bc, teal-soft #dcefec, cream #f6f2e7, paper #fffdf7, coral #e8875a (buttons, dark ink text on it), coral-deep #9f4423 (small accent text), ink #16302f. Headings Bricolage Grotesque Variable (self-hosted, preloaded), body Inter. 3px ink outlines, 5px offset 'sticker' shadows, 14 to 16px radius. Hero art is an original SVG planet with linked tags (Meta Ads, Content, Email, CRO). Do not change without asking. Placeholders (yellow dashed `.ph`) mark every fact still needed. Contact form is not wired to an inbox yet (needs FormSubmit alias). Content is hardcoded in the page for now; move to Keystatic once copy is final.
+- Homepage (was the `/homepage` draft, built 2026-11-27 at the owner's request (design and deploy first, refine later). noindex, excluded from sitemap. Design system (approved by owner 2026-12-02; Business Insider reference dropped; inspired by the feel of messenger.abeto.co, not copied): teal #65c1bc, teal-soft #dcefec, cream #f6f2e7, paper #fffdf7, coral #e8875a (buttons, dark ink text on it), coral-deep #9f4423 (small accent text), ink #16302f. Headings Bricolage Grotesque Variable (self-hosted, preloaded), body Inter. 3px ink outlines, 5px offset 'sticker' shadows, 14 to 16px radius. Hero art is an original SVG planet with linked tags (Meta Ads, Content, Email, CRO). Do not change without asking. Placeholders (yellow dashed `.ph`) mark every fact still needed. Contact form is not wired to an inbox yet (needs FormSubmit alias). Content is hardcoded in the page for now; move to Keystatic once copy is final.
 
 ## Open questions / waiting on the owner
 
@@ -49,7 +49,7 @@ This file is the working brief for building this site. Claude keeps it updated w
 - Pricing: fixed monthly fee for smaller budgets, percentage of ad spend for larger budgets; exact quote after the free audit.
 - Contact form: owner approved using his Gmail with FormSubmit (2026-12-02). FormSubmit does not answer requests from the cloud environment, but the activation email did reach the owner. After activation, use the random FormSubmit alias in the form, never the email.
 - Contact form posts from the visitor's browser to FormSubmit AJAX using the random code in `SITE.formsubmitAlias` (no email in code). A server-side relay was tried and dropped: FormSubmit is behind Cloudflare's bot check, which returns 403 'Just a moment' to Vercel's servers. The `CONTACT_EMAIL` env var in Vercel is no longer used. Honeypot `_honey` drops bots.
-- Still needed: live test, then make `/homepage` the main homepage.
+- Live form test passed 2026-12-02: enquiry arrived in the owner's Gmail.
 - Where contact form leads should go (FormSubmit needs the inbox address, set up by the owner, never published in source).
 
 ---

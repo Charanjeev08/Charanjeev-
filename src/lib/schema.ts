@@ -45,3 +45,16 @@ export function webPageSchema(opts: { url: string; title: string; description: s
 export function graph(...nodes: object[]) {
   return { '@context': 'https://schema.org', '@graph': [personSchema(), websiteSchema(), ...nodes] };
 }
+
+/** FAQPage from visible question/answer pairs. Answers are plain text (HTML stripped). */
+export function faqSchema(url: string, faqs: { q: string; a: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
+    })),
+  };
+}

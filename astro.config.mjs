@@ -9,10 +9,11 @@ import sitemap from '@astrojs/sitemap';
 // Pages that are not ready yet. They redirect to homepage sections
 // and are kept out of the sitemap.
 // Draft pages: built and viewable, but noindex and kept out of the sitemap.
-const draftPages = ['/homepage'];
+const draftPages = [];
 
 const placeholderRedirects = {
   // '/services': '/#services',
+  '/homepage': '/',
 };
 
 export default defineConfig({
