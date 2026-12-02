@@ -627,3 +627,5 @@
     .stat-rest .stat { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: 1rem; }
     .stat-rest .stat-num { font-size: 2.2rem; }
   }
+  .stat-lead .stat-num { font-size: clamp(2rem, 3.6vw, 2.8rem); }
+  @media (max-width: 860px) { .stat-lead .stat-num { font-size: 2.2rem; } }
