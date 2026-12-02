@@ -46,7 +46,9 @@ This file is the working brief for building this site. Claude keeps it updated w
 ## Open questions / waiting on the owner
 
 - Phase 0 answers (section 1 below), when the owner is ready.
-- Still needed for `/homepage`: pricing model (FAQ removed until known), contact form inbox (FormSubmit activation needs owner approval), go-ahead to make it the main homepage.
+- Pricing: fixed monthly fee for smaller budgets, percentage of ad spend for larger budgets; exact quote after the free audit.
+- Contact form: owner approved using his Gmail with FormSubmit (2026-12-02). FormSubmit does not answer requests from the cloud environment, but the activation email did reach the owner. After activation, use the random FormSubmit alias in the form, never the email.
+- Still needed: FormSubmit alias, go-ahead to make `/homepage` the main homepage.
 - Where contact form leads should go (FormSubmit needs the inbox address, set up by the owner, never published in source).
 
 ---
