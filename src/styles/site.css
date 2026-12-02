@@ -485,3 +485,76 @@
   .stat-num { font-size: clamp(2.1rem, 4vw, 3rem); white-space: nowrap; }
   .case-feature { padding: 0 !important; }
   .pain-btn[aria-pressed="true"] { border-bottom-color: var(--soft-line); }
+
+  /* ===== Light and easy on the eyes (2026-12-02, replaces the dark night look) ===== */
+  :root {
+    --cream: #fbf9f4;
+    --paper: #ffffff;
+    --teal-soft: #f1f7f4;
+    --ink-2: #3b4948;
+    --night: #eef6f3;
+    --night-deep: #f4f9f7;
+    --night-glow: #ffffff;
+    --night-line: rgba(22, 48, 47, .22);
+    --night-shadow: rgba(22, 48, 47, .15);
+    --coral-light: #b04d29;
+    --stars: none;
+    --soft-line: rgba(22, 48, 47, .12);
+  }
+  body { background: var(--cream); font-size: 1.0625rem; line-height: 1.7; }
+  .section-lead { font-size: 1.15rem; line-height: 1.65; }
+  .section p, .lead { max-width: 65ch; }
+  .nav, .foot { background: var(--cream); }
+
+  /* hero: pale sky with a soft glow behind the planet */
+  .hero, .night { color: var(--ink); background-image: radial-gradient(45% 65% at 74% 48%, #ffffff 0%, rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #eaf4f0 0%, #f4f9f7 100%); }
+  .hero h1, .hero .lead, .night h1, .night .lead, .night .crumbs, .night .crumbs a, .night .crumbs span, .night .post-meta { color: var(--ink); }
+  .hero .lead { color: var(--ink-2); }
+  .hero .hl, .night .hl, .hl { color: var(--coral-deep); }
+  .hero .eyebrow, .night .eyebrow, .eyebrow { color: var(--coral-deep); }
+  .hero .trust li { color: var(--ink-2); }
+  .hero .trust li::before { color: var(--coral-deep); }
+  .hero .btn-ghost, .hero .btn-ghost:hover { color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .hero .btn-primary { box-shadow: 0 10px 24px -10px rgba(232, 135, 90, .9); }
+  .planet .orbit { stroke: rgba(22, 48, 47, .45); }
+  .planet .glow { opacity: 1; }
+  .planet-wrap::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(101, 193, 188, .28) 0%, rgba(101, 193, 188, 0) 70%); z-index: -1; }
+  .planet-wrap { isolation: isolate; }
+  .ptag { box-shadow: 0 8px 20px -12px rgba(22, 48, 47, .45); }
+
+  /* stats: light band, clear numbers */
+  .proof { color: var(--ink); background: var(--paper); border-top: 1px solid var(--soft-line); border-bottom: 1px solid var(--soft-line); }
+  .stat-num { color: var(--coral-deep); }
+  .stat-label { color: var(--ink-2); }
+  .logos-note { color: var(--ink); border-top-color: var(--soft-line); }
+  .logos-label { color: var(--ink-2); }
+
+  /* sound familiar: soft tint, no dark panel */
+  .pain-panel { background: var(--teal-soft); color: var(--ink); box-shadow: none; border-radius: 20px; }
+  .pain-detail h3 { color: var(--coral-deep); }
+  .pain-detail p { color: var(--ink-2); }
+  .pain-detail .payoff { color: var(--ink); }
+
+  /* calculator: soft tint */
+  .calc { background: var(--teal-soft); color: var(--ink); box-shadow: none; border-radius: 20px; }
+  .calc label { color: var(--ink); }
+  .calc input { border: 1.5px solid var(--soft-line); }
+  .calc-out { background: var(--paper); }
+  .calc-out .out-label, .calc-note { color: var(--ink-2); }
+  .calc-out .out { color: var(--ink); }
+  .calc-out .big { border-top-color: var(--soft-line); }
+  .calc-out .big .out { color: var(--coral-deep); }
+
+  /* sections */
+  .section.alt { background: var(--teal-soft); }
+  .sports { background: #fdf1ea; }
+  .sport-tags li { background: var(--paper); }
+  .cro-card { background: var(--paper); }
+  .section.alt .cro-card { background: var(--cream); }
+
+  /* contact: light */
+  .contact { background: var(--teal-soft); }
+  .contact h2 { color: var(--ink); }
+  .contact .section-lead, .trust.light, .trust.light li { color: var(--ink-2); }
+  .trust.light li::before { color: var(--coral-deep); }
+  .contact-form, .form-success { background: var(--paper); box-shadow: 0 20px 40px -28px rgba(22, 48, 47, .45); }
